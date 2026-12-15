@@ -1,0 +1,127 @@
+# Getting a Realme C11 to Run CipherOS
+
+*An account of working on a friend's Realme C11 (RMX2185), from a locked stock device to TWRP, an unlocked bootloader, and a custom ROM.*
+
+The Realme C11 isn't exactly an exciting device on paper. It's a 2020 budget phone with a MediaTek Helio G35, and the particular unit I was working on was running Realme's stock Android 10 firmware.
+
+But that was kind of the point. I wanted to see how far I could take a device that wasn't particularly friendly to modification.
+
+This wasn't my phone, by the way. It belonged to a friend. I was the one doing the software experiments.
+
+## Starting point
+
+The device was a Realme C11 2020, model RMX2185, powered by the MediaTek Helio G35.
+
+It was running Realme UI based on Android 10, with firmware build `RMX2185_11_A.109`.
+
+My initial goal was to get custom recovery working and eventually move away from the stock software.
+
+Simple enough, right?
+
+Well, not quite.
+
+## The bootloader problem
+
+The first obstacle was Realme's In-Depth Test application.
+
+I tried applying for bootloader unlocking through the official mechanism, only to get:
+
+> Failed to submit application. This phone model does not support in-depth test.
+
+Not particularly encouraging.
+
+I also experimented with entering bootloader mode through ADB. The phone briefly entered another mode, but returned to Android instead of giving me the kind of persistent fastboot access I was looking for.
+
+At that point, it was clear that simply following the usual Android unlocking instructions wasn't going to get me anywhere.
+
+I had to understand what I was actually dealing with instead of repeatedly trying the same approach.
+
+## Getting TWRP running
+
+This was probably my favourite part of the entire experiment.
+
+I eventually worked with `mtkclient` and managed to flash a TWRP recovery image to the recovery partition.
+
+And then came the moment I had been waiting for.
+
+TWRP actually booted.
+
+I remember using a small ADB polling loop to keep requesting recovery mode and watching for the device to finally enter TWRP.
+
+Then it happened.
+
+**We were in TWRP.**
+
+That was a pretty satisfying moment, especially after the earlier dead ends.
+
+It was also a good reminder that sometimes the problem isn't that something is impossible. Sometimes you're just approaching it from the wrong direction.
+
+## Moving away from stock firmware
+
+With recovery working, the next step was getting a custom ROM installed.
+
+I eventually got **CipherOS 3.2 EXODUS Official Vanilla** running on the device.
+
+The phone booted successfully, and I rooted it with Magisk afterwards.
+
+That was the point where the experiment became more interesting than just getting a custom recovery to start.
+
+I now had a modified Android installation on a device that initially refused the usual In-Depth Test application.
+
+The final setup included:
+
+- Realme C11 (RMX2185)
+- MediaTek Helio G35
+- CipherOS 3.2 EXODUS Official Vanilla
+- Magisk
+- TWRP
+
+It wasn't a flagship device, and the experience wasn't particularly glamorous. But getting a custom ROM running on it was a satisfying result.
+
+## The OTA rabbit hole
+
+I came back to this device later because I wanted to investigate Realme's stock Android 11 update.
+
+More specifically, I was looking at the Realme UI 2.0 OTA package, `RMX2185_11_OTA_C.05`.
+
+I wasn't trying to restore the entire phone or relock the bootloader. I wanted to understand the recovery and OTA package itself, while retaining the unlocked bootloader and TWRP.
+
+After extracting and inspecting the package, I noticed something interesting: I couldn't find `recovery`, `vendor_boot` or `init_boot` images in it.
+
+The package's `update-binary` was an ARM64 Android 30 executable. Its contents also referenced operations such as:
+
+- `update_dynamic_partitions`
+- `switch_active`
+- `block_image`
+
+That made the package worth investigating beyond simply treating it as a collection of images to flash.
+
+I was looking at how the update process was structured and what it expected from the device.
+
+I hadn't completed the OTA installation at that point, so I'm not going to pretend that I had. The package inspection itself was part of the experiment.
+
+## What I took away from it
+
+The most memorable part wasn't actually CipherOS.
+
+It was the process of getting there.
+
+The In-Depth Test rejection, the confusing boot modes, the recovery work, and eventually seeing TWRP boot successfully — each step forced me to stop assuming that the standard Android modification workflow would apply to this particular device.
+
+I also ended up looking beyond ROM installation. Recovery images, OTA packages, partition operations and the update process itself became part of the investigation.
+
+That's what I find interesting about Android modification. There's a lot more happening underneath the interface than the usual unlock-and-flash tutorials show.
+
+The Realme C11 was a good little experiment in that regard.
+
+And yes, getting that TWRP screen to finally appear was absolutely worth it.
+
+---
+
+*Device: Realme C11 (2020) · RMX2185 · MediaTek Helio G35*
+
+*ROM: CipherOS 3.2 EXODUS Official Vanilla*
+
+*Recovery: TWRP*
+
+*Root: Magisk*

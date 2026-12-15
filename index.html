@@ -15,7 +15,7 @@
     <div id="boot" role="status" aria-live="polite">
         <div class="boot-box">
             <div class="boot-brand">丂</div>
-            <div class="boot-sub">initializing the site</div>
+            <div class="boot-sub">Loading...</div>
 
             <div class="boot-log" id="boot-log"></div>
 
@@ -376,12 +376,6 @@
             bootBarEl.appendChild(cell);
         }
         const barCells = bootBarEl.querySelectorAll('.boot-bar-cell');
-
-        const bootLines = [
-            { text: 'loading site assets ............ ', value: '[OK]' },
-            { text: 'preparing interface ............ ', value: '[OK]' },
-            { text: 'rendering views ................ ', value: '[OK]' },
-        ];
 
         let booted = false;
 

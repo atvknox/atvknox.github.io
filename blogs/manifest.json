@@ -5,5 +5,11 @@
     "excerpt": "*An account of working on a friend's Realme C11 (RMX2185), from a locked stock device to TWRP, an unlocked bootloader, and a custom ROM.* The Realme C11 isn't exactly an exciting device on paper. It's\u2026",
     "date": "2026-12-15T16:54:08Z",
     "size": 5160
+  },
+  {
+  "file" : "learning-lua-and-hyprland-mitigation.txt",
+  "title" : "Learning lua"
+    
   }
+
 ]

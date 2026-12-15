@@ -624,6 +624,8 @@ a:hover {
 .prose table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: fixed;
+    table-layout: fixed;
     margin: 16px 0 20px;
     font-size: 12.5px;
 }
@@ -632,6 +634,10 @@ a:hover {
     border: 1px solid var(--border);
     padding: 8px 10px;
     text-align: left;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 
 .prose th {
@@ -912,5 +918,50 @@ footer {
     *, *::before, *::after {
         animation-duration: 0.001ms !important;
         transition-duration: 0.001ms !important;
+    }
+}
+
+/* Mobile: stack table rows into cards so descriptions don't overflow */
+@media (max-width: 680px) {
+    .prose table,
+    .prose thead,
+    .prose tbody,
+    .prose tr,
+    .prose th,
+    .prose td {
+        display: block;
+        width: 100%;
+    }
+
+    .prose thead {
+        display: none;
+    }
+
+    .prose tr {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 12px;
+        padding: 6px 10px;
+        background: #050505;
+    }
+
+    .prose td {
+        border: none;
+        border-bottom: 1px dashed var(--border);
+        padding: 6px 0;
+    }
+
+    .prose td:last-child {
+        border-bottom: none;
+    }
+
+    .prose td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 10.5px;
+        color: var(--text-faint);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 2px;
     }
 }

@@ -1,4 +1,4 @@
-/* vars */
+/* Note to my fellas came to inspect the code: Yes, its imperefect, yes Im still learning, yes it might not be the best practice, Yes I should have used a SSG, but I didnt, why? I dont need to justify my preference, Im a human, I am allowed to be a hypocrite! */
 :root {
     --bg: #000000;
     --panel: #070707;
@@ -67,7 +67,7 @@ a:hover {
     color: #000;
 }
 
-/* cards */
+/* caards */
 .card {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -309,7 +309,7 @@ a:hover {
     color: var(--white);
 }
 
-/* hero */
+/* superhero! */
 .home-grid {
     display: grid;
     grid-template-columns: 260px 1fr;
@@ -368,7 +368,7 @@ a:hover {
     margin-bottom: 0;
 }
 
-/* site fade */
+/* fade site */
 #site {
     opacity: 0;
     transform: translateY(6px);
@@ -380,7 +380,6 @@ a:hover {
     transform: translateY(0);
 }
 
-/* columns */
 .home-columns {
     display: grid;
     grid-template-columns: 1fr 260px;
@@ -395,7 +394,7 @@ a:hover {
     gap: 16px;
 }
 
-/* feed panels */
+/* panels feeding */
 .feed-panel {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -461,7 +460,7 @@ a:hover {
     border-radius: 4px;
 }
 
-/* media scroller */
+/* rolling media*/
 .media-scroll-h {
     display: flex;
     flex-direction: row;
@@ -551,7 +550,7 @@ a:hover {
     display: block;
 }
 
-/* inner pages */
+/* pages inside */
 .page-panel {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -693,7 +692,7 @@ footer {
     gap: 8px;
 }
 
-/* media gallery */
+/* gallery media stuff */
 .media-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -765,7 +764,7 @@ footer {
     margin-top: 2px;
 }
 
-/* lightbox */
+/* lighting box  */
 .lightbox {
     position: fixed;
     inset: 0;
@@ -824,7 +823,7 @@ footer {
     box-shadow: 0 0 10px var(--glow);
 }
 
-/* blog list */
+/* list (blog) */
 .blog-list {
     display: flex;
     flex-direction: column;
@@ -865,7 +864,7 @@ footer {
     margin-bottom: 0;
 }
 
-/* media queries */
+/* query media */
 @media (max-width: 900px) {
     .home-columns {
         grid-template-columns: 1fr;

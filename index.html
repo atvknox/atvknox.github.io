@@ -254,12 +254,10 @@ body::after,.avatar-wrap::after{display:none}
 
                     <h3>HP 247 G8 — Arch Linux</h3>
                     <p>
-                        Current primary environment after getting burned by Gentoo. Hyprland as the Wayland compositor,
-                        with Quickshell, Waybar, Rofi, Dunst and other ecosystem components.
-                        Running the <code>linux-hardened</code> kernel,
-                        LUKS2 + Btrfs storage, Secure Boot with personally enrolled keys,
-                        UKI and GRUB boot setup. nftables with restrictive default-drop
-                        policies and explicit exceptions, plus Cloudflare WARP networking.
+                        Current primary environment after getting burned by Gentoo. Hyprland as the Wayland compositor, alongside Quickshell, Waybar, Rofi, Dunst and other ecosystem components.
+                        Running the linux-hardened kernel with LUKS2-encrypted Btrfs storage, TPM 2.0-backed automatic unlocking (SHA-256: PCR 11 via RSA public-key-authorized policy and PCR 15 via direct hash-based PCR binding), 
+                        Secure Boot with personally enrolled keys, and a UKI + GRUB boot setup.
+                        Network "security" is handled through nftables with restrictive default-drop policies and explicit exceptions, alongside Cloudflare WARP.
                     </p>
 
                     <h4>Historical desktop</h4>

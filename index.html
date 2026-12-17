@@ -45,11 +45,11 @@ body::after,.avatar-wrap::after{display:none}
             <p>Proceed without it?</p>
             <ul>
                 <li>All sections are shown on one page.</li>
-                <li>Animations and blur effects will be turned off.</li>
+                <li>The boot screen, animations and blur effects are off.</li>
                 <li>Blog and media are unavailable.</li>
             </ul>
             <label class="nojs-btn" for="nojs-ok">Proceed without JavaScript</label>
-            <p class="nojs-hint">For the full experience, enable JS and reload.</p>
+            <p class="nojs-hint">For the full experience, enable JavaScript and reload.</p>
         </div>
     </div>
 
@@ -75,6 +75,7 @@ body::after,.avatar-wrap::after{display:none}
                 <a href="#about"    data-route="about">about</a>
                 <a href="#devices"  data-route="devices">devices</a>
                 <a href="#projects" data-route="projects">projects</a>
+                <a href="#playground" data-route="playground">playground</a>
                 <a href="#aur"      data-route="aur">aur</a>
                 <a href="#contact"  data-route="contact">contact</a>
             </nav>
@@ -182,7 +183,7 @@ body::after,.avatar-wrap::after{display:none}
                     <p>
                         Interested in operating systems, system administration,
                         cybersecurity, Android internals, hardware-software interaction
-                        (basically, messing with hardware from a software's perspective),
+                        (basically, F'ing with hardware from a software's perspective),
                         and open-source software.
 
                     </p>
@@ -228,7 +229,7 @@ body::after,.avatar-wrap::after{display:none}
                         <tbody>
                             <tr>
                                 <td data-label="Device">HP 247 G8</td>
-                                <td data-label="Current OS">Arch Linux, macOS Ventura (Dual-Boot)</td>
+                                <td data-label="Current OS">Arch Linux + Hyprland</td>
                                 <td data-label="Previous experiments">Windows 11, Windhawk :lol:</td>
                                 <td data-label="Notes">Ryzen 5 3500U, 8GB DDR4-2400, Phison E13 512GB NVMe</td>
                             </tr>
@@ -254,10 +255,12 @@ body::after,.avatar-wrap::after{display:none}
 
                     <h3>HP 247 G8 — Arch Linux</h3>
                     <p>
-                        Current primary environment after getting burned by Gentoo. Hyprland as the Wayland compositor, alongside Quickshell, Waybar, Rofi, Dunst and other ecosystem components.
-                        Running the linux-hardened kernel with LUKS2-encrypted Btrfs storage, TPM 2.0-backed automatic unlocking (SHA-256: PCR 11 via RSA public-key-authorized policy and PCR 15 via direct hash-based PCR binding), 
-                        Secure Boot with personally enrolled keys, and a UKI + OpenCore chainloaded by GRUB boot setup.
-                        Network "security" is handled through nftables with restrictive default-drop policies and explicit exceptions, alongside Cloudflare WARP.
+                        Current primary environment after getting burned by Gentoo. Hyprland as the Wayland compositor,
+                        with Quickshell, Waybar, Rofi, Dunst and other ecosystem components.
+                        Running the <code>linux-hardened</code> kernel,
+                        LUKS2 + Btrfs storage, Secure Boot with personally enrolled keys,
+                        UKI and GRUB boot setup. nftables with restrictive default-drop
+                        policies and explicit exceptions, plus Cloudflare WARP networking.
                     </p>
 
                     <h4>Historical desktop</h4>
@@ -378,6 +381,33 @@ body::after,.avatar-wrap::after{display:none}
                 </div>
             </section>
 
+            <section class="view" id="view-playground">
+                <div class="page-panel prose">
+                    <div class="page-header">
+                        <h2>Playground</h2>
+                        <span class="meta">~/playground</span>
+                    </div>
+                    <div class="cards-grid" style="margin-top:16px;">
+                        <a href="playground/aquarium.html" class="card">
+                            <div class="card-header">
+                                <span class="card-icon">01</span>
+                                <span>Aquarium</span>
+                            </div>
+                            <p>ASCII fish tank. Click the water to feed them.</p>
+                            <div class="card-cta">→ Open...</div>
+                        </a>
+                        <a href="playground/cat.html" class="card">
+                            <div class="card-header">
+                                <span class="card-icon">02</span>
+                                <span>Cat</span>
+                            </div>
+                            <p>ASCII cat that naps, purrs and gets annoyed if you poke it too much.</p>
+                            <div class="card-cta">→ Open...</div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
             <section class="view" id="view-contact">
                 <noscript><span class="jump" id="contact"></span></noscript>
                 <div class="page-panel prose">
@@ -471,7 +501,7 @@ body::after,.avatar-wrap::after{display:none}
         }
 
         // Hash routing
-        const validRoutes = ['home', 'about', 'devices', 'projects', 'aur', 'contact'];
+        const validRoutes = ['home', 'about', 'devices', 'projects', 'playground', 'aur', 'contact'];
         const navItems = document.querySelectorAll('.nav a[data-route]');
         const allViews = document.querySelectorAll('.view');
 

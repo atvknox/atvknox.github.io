@@ -1,22 +1,20 @@
 [
   {
-    "file": "realme-c11-cipheros-experiment.txt",
-    "title": "# Getting a Realme C11 to Run CipherOS",
-    "excerpt": "*An account of working on a friend's Realme C11 (RMX2185), from a locked stock device to TWRP, an unlocked bootloader, and a custom ROM.* The Realme C11 isn't exactly an exciting device on paper. It's\u2026",
-    "date": "2026-12-15T16:54:08Z",
-    "size": 5160
+    "date": "2026-12-20",
+    "file": "learning-lua-and-hyprland-migration.html",
+    "kind": "blogs",
+    "title": "# Learning Lua the Hard Way: Migrating My Hyprland Configuration"
   },
   {
-  "file" : "learning-lua-and-hyprland-migration.txt",
-  "title" : "Learning lua"
-    
+    "date": "2026-12-20",
+    "file": "ubuntu-touch-redmi-7a.html",
+    "kind": "blogs",
+    "title": "Ubuntu Touch on the Redmi 7A:"
   },
-
   {
-    "file" : "ubuntu-touch-on-redmi7a.txt",
-    "title" : "Ubuntu Touch on a Redmi7A",
-    "excerpt" : "experience regarding having a ported Ubuntu Touch on an unsupported Redmi7A",
-    "date" : "2026-05-17"
+    "date": "2026-12-15",
+    "file": "realme-c11-cipheros-experiment.html",
+    "kind": "blogs",
+    "title": "# Getting a Realme C11 to Run CipherOS"
   }
-   
 ]

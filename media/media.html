@@ -1,199 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="author" content="丂hridhyan">
-    <meta name="description" content="Media gallery — screenshots, photos and videos.">
-    <title>Media — 丂hridhyan</title>
-
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100%' height='100%' rx='16' fill='%23000000' stroke='%23ffffff' stroke-width='4'/><text y='70' x='50' font-family='monospace' font-size='60' font-weight='bold' fill='%23ffffff' text-anchor='middle'>丂</text></svg>">
-    <link rel="stylesheet" href="../style.css">
+<meta charset="UTF-8">
+<meta name="generator" content="Xroutrz 0.1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="author" content="丂hridhyan">
+<meta name="description" content="Media gallery">
+<title>Media - 丂hridhyan&#x27;s Home</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100%' height='100%' rx='16' fill='%23000000' stroke='%23ffffff' stroke-width='4'/><text y='70' x='50' font-family='monospace' font-size='60' font-weight='bold' fill='%23ffffff' text-anchor='middle'>丂</text></svg>">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<div id="site" class="ready">
+<header class="topbar"><nav class="nav" aria-label="Primary"><a href="/">home</a><a href="/about/">about</a><a href="/blogs/">blog</a><a href="/media/media.html">media</a></nav></header>
+<main class="wrap">
+<div class="page-panel prose">
+<div class="page-header"><h2>Media</h2><span class="meta">~/media</span></div>
 
-    <div id="site" class="ready">
+<div class="media-grid">
 
-        <header class="topbar">
-            <nav class="nav" aria-label="Primary">
-                <a href="../index.html">home</a>
-                <a href="../index.html#about">about</a>
-                <a href="../index.html#devices">devices</a>
-                <a href="../index.html#projects">projects</a>
-                <a href="../index.html#aur">aur</a>
-                <a href="../index.html#contact">contact</a>
-            </nav>
-        </header>
+<div class="media-tile">
+<div class="media-box"><img src="/media/Screenshot 2026-11-09 at 12.14.32 PM.png" alt="Screenshot 2026-11-09 at 12.14.32 PM" loading="lazy"></div>
+<div class="media-caption">
+<div class="cap-title">Screenshot 2026-11-09 at 12.14.32 PM</div>
+<div class="cap-meta">2026-12-20</div>
+</div>
+</div>
 
-        <main class="wrap">
-            <div class="page-panel prose">
-                <div class="page-header">
-                    <h2>Media</h2>
-                    <span class="meta">~/media</span>
-                </div>
+<div class="media-tile">
+<div class="media-box"><img src="/media/Screenshot_16-Dec_05-44-00_3235.png" alt="Screenshot_16-Dec_05-44-00_3235" loading="lazy"></div>
+<div class="media-caption">
+<div class="cap-title">Screenshot_16-Dec_05-44-00_3235</div>
+<div class="cap-meta">2026-12-20</div>
+</div>
+</div>
 
-                <p>
-                </p>
+<div class="media-tile">
+<div class="media-box"><img src="/media/Screenshot_15-Dec_22-25-51_3514.png" alt="Screenshot_15-Dec_22-25-51_3514" loading="lazy"></div>
+<div class="media-caption">
+<div class="cap-title">Screenshot_15-Dec_22-25-51_3514</div>
+<div class="cap-meta">2026-12-15</div>
+</div>
+</div>
 
-                <div class="media-grid" id="media-grid">
-                    <div class="empty-note">Loading media...</div>
-                </div>
-            </div>
-        </main>
+<div class="media-tile">
+<div class="media-box"><img src="/media/Screenshot_2026-10-24_13-14-53.png" alt="Screenshot_2026-10-24_13-14-53" loading="lazy"></div>
+<div class="media-caption">
+<div class="cap-title">Screenshot_2026-10-24_13-14-53</div>
+<div class="cap-meta">2026-10-24</div>
+</div>
+</div>
 
-        <footer>
-            <div>© 2026 丂hridhyan</div>
-            <div>Last updated: 2026-06-27</div>
-        </footer>
-    </div>
+<div class="media-tile">
+<div class="media-box"><img src="/media/Screenshot_2026-10-23_01-29-19.png" alt="Screenshot_2026-10-23_01-29-19" loading="lazy"></div>
+<div class="media-caption">
+<div class="cap-title">Screenshot_2026-10-23_01-29-19</div>
+<div class="cap-meta">2026-10-22</div>
+</div>
+</div>
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer">
-        <button class="lightbox-close" id="lightbox-close">[ close ]</button>
-        <div class="lightbox-inner">
-            <div class="lightbox-media" id="lightbox-media"></div>
-            <div class="lightbox-meta" id="lightbox-meta"></div>
-        </div>
-    </div>
+</div>
 
-    <script>
-        const IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'];
-        const VIDEO_EXTS = ['mp4', 'webm', 'ogv', 'mov', 'mkv'];
-
-        const gridEl = document.getElementById('media-grid');
-        const lightbox = document.getElementById('lightbox');
-        const lightboxMedia = document.getElementById('lightbox-media');
-        const lightboxMeta = document.getElementById('lightbox-meta');
-        const closeBtn = document.getElementById('lightbox-close');
-
-        function formatDate(iso) {
-            if (!iso) return '';
-            const d = new Date(iso);
-            if (isNaN(d)) return iso;
-            return d.toLocaleString(undefined, {
-                year: 'numeric', month: 'short', day: 'numeric',
-                hour: '2-digit', minute: '2-digit'
-            });
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function openLightbox(item) {
-            lightboxMedia.innerHTML = '';
-            if (item.type === 'video') {
-                const vid = document.createElement('video');
-                vid.src = item.file;
-                vid.controls = true;
-                vid.autoplay = true;
-                lightboxMedia.appendChild(vid);
-            } else {
-                const img = document.createElement('img');
-                img.src = item.file;
-                img.alt = item.title;
-                lightboxMedia.appendChild(img);
-            }
-
-            lightboxMeta.innerHTML =
-                `<strong style="color:var(--white);">${escapeHtml(item.title)}</strong>` +
-                `<br>${formatDate(item.date)}` +
-                (item.size ? ` · ${(item.size / 1024).toFixed(0)} KB` : '');
-
-            lightbox.classList.add('open');
-        }
-
-        function closeLightbox() {
-            lightbox.classList.remove('open');
-            lightboxMedia.innerHTML = '';
-        }
-
-        closeBtn.addEventListener('click', closeLightbox);
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) closeLightbox();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeLightbox();
-        });
-
-        async function loadMedia() {
-            let items = [];
-
-            try {
-                const res = await fetch('manifest.json', { cache: 'no-store' });
-                if (res.ok) {
-                    items = await res.json();
-                } else {
-                    throw new Error('manifest not found');
-                }
-            } catch {
-                gridEl.innerHTML = `
-                    <div class="empty-note" style="grid-column: 1/-1;">
-                        No media manifest found. Run <code>python3 generate.py</code>
-                        in the site root after dropping files into <code>media/</code>.
-                    </div>`;
-                return;
-            }
-
-            if (items.length === 0) {
-                gridEl.innerHTML = `
-                    <div class="empty-note" style="grid-column: 1/-1;">
-                        No media yet. Drop <code>.jpg</code>, <code>.png</code>, or
-                        <code>.mp4</code> files into this folder and regenerate the manifest.
-                    </div>`;
-                return;
-            }
-
-            gridEl.innerHTML = '';
-
-            items.forEach(item => {
-                const tile = document.createElement('div');
-                tile.className = 'media-tile';
-                tile.tabIndex = 0;
-
-                const box = document.createElement('div');
-                box.className = 'media-box';
-
-                if (item.type === 'video') {
-                    const badge = document.createElement('span');
-                    badge.className = 'video-badge';
-                    badge.textContent = '▶ video';
-                    box.appendChild(badge);
-                } else {
-                    const img = document.createElement('img');
-                    img.src = item.file;
-                    img.alt = item.title;
-                    img.loading = 'lazy';
-                    box.appendChild(img);
-                }
-
-                const cap = document.createElement('div');
-                cap.className = 'media-caption';
-                cap.innerHTML = `
-                    <div class="cap-title">${escapeHtml(item.title)}</div>
-                    <div class="cap-meta">${formatDate(item.date)}</div>
-                `;
-
-                tile.appendChild(box);
-                tile.appendChild(cap);
-
-                tile.addEventListener('click', () => openLightbox(item));
-                tile.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        openLightbox(item);
-                    }
-                });
-
-                gridEl.appendChild(tile);
-            });
-        }
-
-        loadMedia();
-    </script>
+</div>
+</main>
+<footer><div>© 2026 丂hridhyan</div><div>Last updated: December 2026</div></footer>
+</div>
+<script src="/script.js"></script>
 </body>
 </html>

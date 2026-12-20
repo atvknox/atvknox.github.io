@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="generator" content="Xroutrz 0.1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="author" content="丂hridhyan">
+<meta name="description" content="丂hridhyan&#x27;s corner of the internet">
+<title># Learning Lua the Hard Way: Migrating My Hyprland Configuration - 丂hridhyan&#x27;s Home</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100%' height='100%' rx='16' fill='%23000000' stroke='%23ffffff' stroke-width='4'/><text y='70' x='50' font-family='monospace' font-size='60' font-weight='bold' fill='%23ffffff' text-anchor='middle'>丂</text></svg>">
+<link rel="stylesheet" href="/style.css">
+<script>
+(() => {
+    const key = 'ssg-internal-navigation';
+
+    try {
+        const navigation = performance.getEntriesByType('navigation')[0];
+        const destination = sessionStorage.getItem(key);
+
+        sessionStorage.removeItem(key);
+
+        const skip =
+            navigation?.type === 'back_forward' ||
+            (navigation?.type === 'navigate' &&
+             destination === location.href);
+
+        if (skip) {
+            document.documentElement.classList.add('ssg-skip-boot');
+        }
+
+        document.addEventListener('click', event => {
+            if (event.button !== 0 ||
+                event.metaKey || event.ctrlKey ||
+                event.shiftKey || event.altKey) return;
+
+            const link = event.target instanceof Element
+                ? event.target.closest('a[href]')
+                : null;
+
+            if (!link || link.target || link.hasAttribute('download')) return;
+
+            const target = new URL(link.href, location.href);
+
+            if (target.origin !== location.origin ||
+                (target.pathname === location.pathname &&
+                 target.search === location.search)) return;
+
+            sessionStorage.setItem(key, target.href);
+        });
+    } catch {
+        // Storage unavailable: play the loader normally.
+    }
+})();
+</script>
+<noscript><style>#boot{display:none!important}#site{opacity:1!important;transform:none!important}#nojs-ok{display:block;position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;z-index:10001}#nojs-ok:not(:checked)~#site{visibility:hidden}#nojs-ok:checked~.nojs-gate{display:none}.nojs-gate{display:flex;position:fixed;inset:0;z-index:10000;background:#000;align-items:center;justify-content:center;padding:24px}.nojs-box{max-width:520px;border:1px solid var(--border-bright);border-radius:10px;padding:24px;background:var(--panel)}.nojs-box h2{color:var(--white);font-size:18px;margin-bottom:6px}.nojs-box p{color:var(--text);margin-bottom:10px}.nojs-box ul{margin:0 0 18px 20px;color:var(--text-dim);font-size:12.5px}.nojs-box .nojs-hint{color:var(--text-faint);font-size:11.5px;margin:14px 0 0}.nojs-btn{display:inline-block;border:1px solid var(--border-bright);padding:6px 14px;cursor:pointer;color:var(--white)}.nojs-btn:hover{background:var(--white);color:#000}#nojs-ok:focus-visible~.nojs-gate .nojs-btn{outline:2px solid var(--white);outline-offset:3px}.view{display:block!important;margin-bottom:22px}.jump{display:block;scroll-margin-top:70px}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#000}body::after,.avatar-wrap::after{display:none}.feed-panel{pointer-events:none;opacity:.55;cursor:default}#home-blog-preview>*,#home-media-preview>*{display:none}#home-blog-preview::before,#home-media-preview::before{content:"Unavailable without JavaScript.";color:var(--text-faint);font-size:11.5px}</style></noscript>
+</head>
+<body data-routing="multi">
+<input type="checkbox" id="nojs-ok" hidden aria-label="Proceed without JavaScript">
+<div class="nojs-gate" role="alertdialog" aria-labelledby="nojs-title" hidden><div class="nojs-box"><h2 id="nojs-title">JavaScript is disabled</h2><p>Proceed without it?</p><ul><li>All sections are shown on one page.</li><li>The boot screen, animations and blur effects are off.</li><li>Blog and media are unavailable.</li></ul><label class="nojs-btn" for="nojs-ok">Proceed without JavaScript</label><p class="nojs-hint">For the full experience, enable JavaScript and reload.</p></div></div>
+<div id="boot" role="status" aria-live="polite"><div class="boot-box"><div class="boot-brand">丂</div><div class="boot-sub">Loading...</div><div class="boot-bar-row"><div class="boot-bar" id="boot-bar" aria-hidden="true"></div><div class="boot-pct" id="boot-pct">0%</div></div></div></div>
+<div id="site">
+<header class="topbar"><nav class="nav" aria-label="Primary"></nav></header>
+<main class="wrap"><pre># Learning Lua the Hard Way: Migrating My Hyprland Configuration
+
+This wasn't a migration I originally planned to do. It started with a warning that Hyprland 0.57 would stop reading the old configuration format. Since my setup was already heavily customized, I couldn't just start over with a fresh config.
+
+I was using JaKooLit's Hyprland dots as a base, with years of my own modifications layered on top. Naturally, I tried looking for an easier way to convert everything.
+
+That didn't go particularly well.
+
+I experimented with tools like `hyprconf2lua`, but automated conversion couldn't properly handle the amount of customization in my configuration. Things broke, settings went missing, and fixing the converted output became its own problem.
+
+So I decided to learn Lua and rewrite the configuration myself.
+
+I was learning the language while figuring out how to translate my existing Hyprland settings into its Lua configuration API. It was a bit of a mess initially, but eventually the configuration started taking shape.
+
+Instead of keeping everything in one enormous file, I split it into smaller modules:
+
+- `hyprland.lua` - main configuration entry point.
+- `settings.lua` - general settings.
+- `keybinds.lua` - keyboard shortcuts.
+- `decorations.lua` - borders, gaps and visual settings.
+- `windowrules.lua` - window-specific rules.
+- `autostart.lua` - startup applications.
+- `env.lua` - environment variables.
+- `monitors.lua` - monitor configuration.
+
+I didn't rewrite every script in Lua, either. The existing shell scripts and the rest of my desktop setup still had their own jobs.
+
+It took considerably more effort than running a conversion tool, but I ended up understanding my configuration much better than before.
+
+I went into this just wanting to keep my desktop working after an upcoming Hyprland change. I came out of it having learned a new language and rebuilt a fairly complicated configuration along the way.
+
+Not the migration I expected, but definitely a useful one.
+
+---
+
+*Environment: Arch Linux · Hyprland · Lua · JaKooLit-based configuration*
+</pre></main>
+<footer><div>© 2026 丂hridhyan</div><div>Last updated: December 2026</div></footer>
+</div>
+<script src="/script.js"></script>
+</body>
+</html>

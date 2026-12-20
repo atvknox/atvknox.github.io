@@ -1,188 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="author" content="丂hridhyan">
-    <meta name="description" content="Notes, thoughts and technical writeups.">
-    <title>Blog — 丂hridhyan</title>
-
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100%' height='100%' rx='16' fill='%23000000' stroke='%23ffffff' stroke-width='4'/><text y='70' x='50' font-family='monospace' font-size='60' font-weight='bold' fill='%23ffffff' text-anchor='middle'>丂</text></svg>">
-    <link rel="stylesheet" href="../style.css">
+<meta charset="UTF-8">
+<meta name="generator" content="Xroutrz 0.1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="author" content="丂hridhyan">
+<meta name="description" content="Blog entries">
+<title>Blog - 丂hridhyan&#x27;s Home</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100%' height='100%' rx='16' fill='%23000000' stroke='%23ffffff' stroke-width='4'/><text y='70' x='50' font-family='monospace' font-size='60' font-weight='bold' fill='%23ffffff' text-anchor='middle'>丂</text></svg>">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<div id="site" class="ready">
+<header class="topbar"><nav class="nav" aria-label="Primary"><a href="/">home</a><a href="/about/">about</a><a href="/blogs/blogs.html">blog</a><a href="/media/">media</a></nav></header>
+<main class="wrap">
+<div class="page-panel prose">
+<div class="page-header"><h2>Blog</h2><span class="meta">~/blogs</span></div>
 
-    <div id="site" class="ready">
+<div class="blog-list">
 
-        <header class="topbar">
-            <nav class="nav" aria-label="Primary">
-                <a href="../index.html">home</a>
-                <a href="../index.html#about">about</a>
-                <a href="../index.html#devices">devices</a>
-                <a href="../index.html#projects">projects</a>
-                <a href="../index.html#aur">aur</a>
-                <a href="../index.html#contact">contact</a>
-            </nav>
-        </header>
+<a class="blog-entry" href="/blogs/learning-lua-and-hyprland-migration.html">
+<h3># Learning Lua the Hard Way: Migrating My Hyprland Configuration</h3>
+<div class="entry-meta">2026-12-20</div>
+<p></p>
+</a>
 
-        <main class="wrap">
-            <div class="page-panel prose" id="blog-list-panel">
-                <div class="page-header">
-                    <h2>Blog</h2>
-                    <span class="meta">~/blogs</span>
-                </div>
+<a class="blog-entry" href="/blogs/ubuntu-touch-redmi-7a.html">
+<h3>Ubuntu Touch on the Redmi 7A:</h3>
+<div class="entry-meta">2026-12-20</div>
+<p></p>
+</a>
 
-                <div class="blog-list" id="blog-list">
-                    <div class="empty-note">Loading posts...</div>
-                </div>
-            </div>
+<a class="blog-entry" href="/blogs/realme-c11-cipheros-experiment.html">
+<h3># Getting a Realme C11 to Run CipherOS</h3>
+<div class="entry-meta">2026-12-15</div>
+<p></p>
+</a>
 
-            <!-- In-page reader -->
-            <div class="page-panel prose" id="blog-reader" style="display:none;">
-                <div class="page-header">
-                    <h2 id="reader-title">Post</h2>
-                    <span class="meta">
-                        <a href="#" id="reader-back" style="color:var(--text-faint);">← back to list</a>
-                    </span>
-                </div>
-                <div id="reader-meta" class="entry-meta" style="font-size:11.5px; color:var(--text-faint); margin-bottom:14px;"></div>
-                <div id="reader-body"></div>
-            </div>
-        </main>
+</div>
 
-        <footer>
-            <div>© 2026 丂hridhyan</div>
-            <div>Last updated: 2026-06-27</div>
-        </footer>
-    </div>
-
-    <script>
-        const listEl = document.getElementById('blog-list');
-        const listPanel = document.getElementById('blog-list-panel');
-        const readerEl = document.getElementById('blog-reader');
-        const readerTitle = document.getElementById('reader-title');
-        const readerMeta = document.getElementById('reader-meta');
-        const readerBody = document.getElementById('reader-body');
-        const backLink = document.getElementById('reader-back');
-
-        function formatDate(iso) {
-            if (!iso) return '';
-            const d = new Date(iso);
-            if (isNaN(d)) return iso;
-            return d.toISOString().slice(0, 10);
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        async function openPost(item) {
-            listPanel.style.display = 'none';
-            readerEl.style.display = 'block';
-            readerTitle.textContent = item.title;
-            readerMeta.textContent = formatDate(item.date) + (item.size ? ' · ' + (item.size / 1024).toFixed(1) + ' KB' : '');
-            readerBody.innerHTML = '<p style="color:var(--text-dim);">Loading...</p>';
-
-            try {
-                const res = await fetch(item.file, { cache: 'no-store' });
-                if (!res.ok) throw new Error('fetch failed');
-                const raw = await res.text();
-                const lines = raw.split(/\r?\n/);
-                // First line is the title
-                const bodyLines = lines.slice(1);
-                // Render blank-line-separated blocks as paragraphs
-                const blocks = [];
-                let current = [];
-                for (const line of bodyLines) {
-                    if (line.trim() === '') {
-                        if (current.length) {
-                            blocks.push(current.join('\n'));
-                            current = [];
-                        }
-                    } else {
-                        current.push(line);
-                    }
-                }
-                if (current.length) blocks.push(current.join('\n'));
-
-                readerBody.innerHTML = blocks.map(b =>
-                    `<p>${escapeHtml(b).replace(/\n/g, '<br>')}</p>`
-                ).join('');
-            } catch {
-                readerBody.innerHTML = `<p style="color:var(--text-dim);">Could not load <code>${escapeHtml(item.file)}</code>.</p>`;
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        backLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            readerEl.style.display = 'none';
-            listPanel.style.display = 'block';
-            // Clear hash if present
-            if (window.location.hash) {
-                history.replaceState(null, '', window.location.pathname);
-            }
-        });
-
-        async function loadBlogs() {
-            let items = [];
-
-            try {
-                const res = await fetch('manifest.json', { cache: 'no-store' });
-                if (res.ok) {
-                    items = await res.json();
-                } else {
-                    throw new Error('no manifest');
-                }
-            } catch {
-                listEl.innerHTML = `
-                    <div class="empty-note">
-                        No blog manifest found.
-                    </div>`;
-                return;
-            }
-
-            if (items.length === 0) {
-                listEl.innerHTML = `
-                    <div class="empty-note">
-                        No posts yet.
-                    </div>`;
-                return;
-            }
-
-            listEl.innerHTML = '';
-
-            items.forEach(item => {
-                const entry = document.createElement('a');
-                entry.className = 'blog-entry';
-                entry.href = '#' + encodeURIComponent(item.file);
-                entry.innerHTML = `
-                    <h3>${escapeHtml(item.title)}</h3>
-                    <div class="entry-meta">${formatDate(item.date)}${item.size ? ' · ' + (item.size / 1024).toFixed(1) + ' KB' : ''}</div>
-                    <p>${escapeHtml(item.excerpt)}</p>
-                `;
-                entry.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    openPost(item);
-                    history.replaceState(null, '', '#' + encodeURIComponent(item.file));
-                });
-                listEl.appendChild(entry);
-            });
-
-            // Deep-link support: if URL has #file.txt, open it
-            const hash = window.location.hash.replace('#', '');
-            if (hash) {
-                const found = items.find(i => encodeURIComponent(i.file) === hash);
-                if (found) openPost(found);
-            }
-        }
-
-        loadBlogs();
-    </script>
+</div>
+</main>
+<footer><div>© 2026 丂hridhyan</div><div>Last updated: December 2026</div></footer>
+</div>
+<script src="/script.js"></script>
 </body>
 </html>

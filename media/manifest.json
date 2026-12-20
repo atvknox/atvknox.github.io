@@ -1,36 +1,32 @@
 [
   {
+    "date": "2026-12-20",
+    "file": "Screenshot 2026-11-09 at 12.14.32 PM.png",
+    "kind": "media",
+    "title": "Screenshot 2026-11-09 at 12.14.32 PM"
+  },
+  {
+    "date": "2026-12-20",
+    "file": "Screenshot_16-Dec_05-44-00_3235.png",
+    "kind": "media",
+    "title": "Screenshot_16-Dec_05-44-00_3235"
+  },
+  {
+    "date": "2026-12-15",
     "file": "Screenshot_15-Dec_22-25-51_3514.png",
-    "title": "Screenshot 15 Dec 22 25 51 3514",
-    "type": "image",
-    "date": "2026-12-15T16:55:54Z",
-    "size": 343043
+    "kind": "media",
+    "title": "Screenshot_15-Dec_22-25-51_3514"
   },
   {
+    "date": "2026-10-24",
     "file": "Screenshot_2026-10-24_13-14-53.png",
-    "title": "Screenshot 2026 10 24 13 14 53",
-    "type": "image",
-    "date": "2026-10-24T07:44:58Z",
-    "size": 1235662
+    "kind": "media",
+    "title": "Screenshot_2026-10-24_13-14-53"
   },
   {
+    "date": "2026-10-22",
     "file": "Screenshot_2026-10-23_01-29-19.png",
-    "title": "Screenshot 2026 10 23 01 29 19",
-    "type": "image",
-    "date": "2026-10-22T19:59:26Z",
-    "size": 1851748
-  },
-  { 
-    "file" : "Screenshot_16-Dec_05-44-00_3235.png",
-    "title" : "Screenshot 2026 12 16 05 44",
-    "type" : "image",
-    "date" : "2026-12-16"
-  },
-    { 
-    "file" : "Screenshot 2026-11-09 at 12.14.32 PM.png",
-    "title" : "macOS Ventura-1",
-    "type" : "image",
-    "date" : "2026-12-16"
+    "kind": "media",
+    "title": "Screenshot_2026-10-23_01-29-19"
   }
-
 ]

@@ -1,12 +1,13 @@
 // Boot animation
-const bootScreen = document.getElementById('boot');
-const bootBarEl = document.getElementById('boot-bar');
-const bootPctEl = document.getElementById('boot-pct');
-const siteWrap = document.getElementById('site');
+const bootScreen = document.getElementById("boot");
+const bootBarEl = document.getElementById("boot-bar");
+const bootPctEl = document.getElementById("boot-pct");
+const siteWrap = document.getElementById("site");
 const routingMode = document.body.dataset.routing;
 
-const prefersReducedMotion =
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+).matches;
 
 const cellCount = 28;
 let booted = false;
@@ -15,34 +16,33 @@ function finishBoot() {
     if (booted) return;
     booted = true;
 
-    bootScreen.classList.add('done');
-    siteWrap.classList.add('ready');
+    bootScreen.classList.add("done");
+    siteWrap.classList.add("ready");
 
     setTimeout(() => {
-        bootScreen.style.display = 'none';
+        bootScreen.style.display = "none";
     }, 480);
 }
 
 // Multi-page: skip the animation after the first page in this tab.
 let skipBoot = false;
 
-if (routingMode === 'multi') {
-    skipBoot =
-        document.documentElement.classList.contains('ssg-skip-boot');
+if (routingMode === "multi") {
+    skipBoot = document.documentElement.classList.contains("ssg-skip-boot");
 }
 
 if (skipBoot) {
-    bootScreen.style.display = 'none';
-    siteWrap.classList.add('ready');
+    bootScreen.style.display = "none";
+    siteWrap.classList.add("ready");
     booted = true;
 } else {
     for (let i = 0; i < cellCount; i++) {
-        const cell = document.createElement('div');
-        cell.className = 'boot-bar-cell';
+        const cell = document.createElement("div");
+        cell.className = "boot-bar-cell";
         bootBarEl.appendChild(cell);
     }
 
-    const barCells = bootBarEl.querySelectorAll('.boot-bar-cell');
+    const barCells = bootBarEl.querySelectorAll(".boot-bar-cell");
 
     if (prefersReducedMotion) {
         setTimeout(finishBoot, 150);
@@ -53,10 +53,10 @@ if (skipBoot) {
             const filled = Math.round((currentPct / 100) * cellCount);
 
             barCells.forEach((cell, idx) => {
-                cell.classList.toggle('on', idx < filled);
+                cell.classList.toggle("on", idx < filled);
             });
 
-            bootPctEl.textContent = currentPct + '%';
+            bootPctEl.textContent = currentPct + "%";
         }
 
         const startTime = performance.now();
@@ -87,41 +87,42 @@ if (skipBoot) {
 
 // Hash routing
 const validRoutes = [
-    'home', 'about', 'devices', 'projects',
-    'playground', 'aur', 'contact', 'blogs', 'media'
+    "home",
+    "about",
+    "devices",
+    "projects",
+    "playground",
+    "aur",
+    "contact",
+    "blogs",
+    "media",
 ];
 
-const navItems = document.querySelectorAll('.nav a[data-route]');
-const allViews = document.querySelectorAll('.view');
+const navItems = document.querySelectorAll(".nav a[data-route]");
+const allViews = document.querySelectorAll(".view");
 
 function showPage(routeName) {
     if (!validRoutes.includes(routeName)) {
-        routeName = 'home';
+        routeName = "home";
     }
 
-    allViews.forEach(view => {
-        view.classList.toggle(
-            'active',
-            view.id === 'view-' + routeName
-        );
+    allViews.forEach((view) => {
+        view.classList.toggle("active", view.id === "view-" + routeName);
     });
 
-    navItems.forEach(link => {
-        link.classList.toggle(
-            'active',
-            link.dataset.route === routeName
-        );
+    navItems.forEach((link) => {
+        link.classList.toggle("active", link.dataset.route === routeName);
     });
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function getCurrentRoute() {
-    const hash = window.location.hash.replace('#', '').toLowerCase();
-    return validRoutes.includes(hash) ? hash : 'home';
+    const hash = window.location.hash.replace("#", "").toLowerCase();
+    return validRoutes.includes(hash) ? hash : "home";
 }
 
-window.addEventListener('hashchange', () => {
+window.addEventListener("hashchange", () => {
     showPage(getCurrentRoute());
 });
 
@@ -131,71 +132,83 @@ showPage(getCurrentRoute());
 async function loadHomeManifests() {
     // Blog preview
     try {
-        const res = await fetch('blogs/manifest.json', {
-            cache: 'no-store'
+        const res = await fetch("blogs/manifest.json", {
+            cache: "no-store",
         });
 
         if (res.ok) {
             const items = await res.json();
-            const container = document.getElementById('home-blog-preview');
+            const container = document.getElementById("home-blog-preview");
 
             if (items.length === 0) {
                 container.innerHTML =
                     '<div class="feed-item"><div class="feed-item-title">No entries yet.</div><div class="feed-item-meta">drop .txt files into blogs/</div></div>';
             } else {
-                container.innerHTML = items.slice(0, 3).map(item => `
+                container.innerHTML = items
+                    .slice(0, 3)
+                    .map(
+                        (item) => `
                     <div class="feed-item">
                         <div class="feed-item-title">${escapeHtml(item.title)}</div>
                         <div class="feed-item-meta">${formatDate(item.date)}</div>
                         <div class="feed-item-desc">${escapeHtml(item.excerpt)}</div>
                     </div>
-                `).join('');
+                `,
+                    )
+                    .join("");
             }
         } else {
-            throw new Error('no manifest');
+            throw new Error("no manifest");
         }
     } catch {
-        document.getElementById('home-blog-preview').innerHTML =
+        document.getElementById("home-blog-preview").innerHTML =
             '<div class="feed-item"><div class="feed-item-title">Blog directory ready.</div><div class="feed-item-meta">drop .txt files into blogs/</div></div>';
     }
 
     // Media preview
     try {
-        const res = await fetch('media/manifest.json', {
-            cache: 'no-store'
+        const res = await fetch("media/manifest.json", {
+            cache: "no-store",
         });
 
         if (res.ok) {
             const items = await res.json();
-            const container = document.getElementById('home-media-preview');
+            const container = document.getElementById("home-media-preview");
 
             if (items.length === 0) {
                 container.innerHTML =
                     '<div class="feed-item media-card"><div class="feed-item-title">No media yet.</div><div class="feed-item-meta">drop .jpg / .png into media/</div></div>';
             } else {
-                container.innerHTML = items.slice(0, 8).map(item => `
+                container.innerHTML = items
+                    .slice(0, 8)
+                    .map(
+                        (item) => `
                     <div class="feed-item media-card">
                         <div class="feed-thumb">
-                            ${item.type === 'video'
-                                ? '<span style="color:var(--text-faint);font-size:11px;">▶ video</span>'
-                                : `<img src="media/${encodeURIComponent(item.file)}" alt="${escapeHtml(item.title)}" loading="lazy">`}
+                            ${
+                                item.type === "video"
+                                    ? '<span style="color:var(--text-faint);font-size:11px;">▶ video</span>'
+                                    : `<img src="media/${encodeURIComponent(item.file)}" alt="${escapeHtml(item.title)}" loading="lazy">`
+                            }
                         </div>
                         <div class="feed-item-title">${escapeHtml(item.title)}</div>
                         <div class="feed-item-meta">${formatDate(item.date)}</div>
                     </div>
-                `).join('');
+                `,
+                    )
+                    .join("");
             }
         } else {
-            throw new Error('no manifest');
+            throw new Error("no manifest");
         }
     } catch {
-        document.getElementById('home-media-preview').innerHTML =
+        document.getElementById("home-media-preview").innerHTML =
             '<div class="feed-item media-card"><div class="feed-item-title">Media directory ready.</div><div class="feed-item-meta">drop .jpg / .png into media/</div></div>';
     }
 }
 
 function formatDate(iso) {
-    if (!iso) return '';
+    if (!iso) return "";
 
     const d = new Date(iso);
     if (isNaN(d)) return iso;
@@ -205,10 +218,10 @@ function formatDate(iso) {
 
 function escapeHtml(str) {
     return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
 }
 
 loadHomeManifests();

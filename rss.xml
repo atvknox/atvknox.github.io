@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>丂hridhyan&apos;s home</title>
+    <link>https://atvknox.github.io/</link>
+    <description>丂hridhyan&apos;s corner of the internet</description>
+    <item>
+      <title>About Me</title>
+      <link>https://atvknox.github.io/#about</link>
+      <guid>https://atvknox.github.io/#about</guid>
+      <description>~/about</description>
+    </item>
+    <item>
+      <title>Devices</title>
+      <link>https://atvknox.github.io/#devices</link>
+      <guid>https://atvknox.github.io/#devices</guid>
+      <description>~/devices</description>
+    </item>
+    <item>
+      <title>Projects</title>
+      <link>https://atvknox.github.io/#projects</link>
+      <guid>https://atvknox.github.io/#projects</guid>
+      <description>~/projects</description>
+    </item>
+    <item>
+      <title>AUR Packaging</title>
+      <link>https://atvknox.github.io/#aur</link>
+      <guid>https://atvknox.github.io/#aur</guid>
+      <description>~/aur</description>
+    </item>
+    <item>
+      <title>Contact</title>
+      <link>https://atvknox.github.io/#contact</link>
+      <guid>https://atvknox.github.io/#contact</guid>
+      <description>~/contact</description>
+    </item>
+    <item>
+      <title>blogs</title>
+      <link>https://atvknox.github.io/#blogs</link>
+      <guid>https://atvknox.github.io/#blogs</guid>
+      <description>Blog ~/blogs # Learning Lua the Hard Way: Migrating My Hyprland Configuration 2026-12-20 Ubuntu Touch on the Redmi 7A: 2026-12-20 # Getting a Realme C11 to Run CipherOS 2026-12-15</description>
+    </item>
+    <item>
+      <title>media</title>
+      <link>https://atvknox.github.io/#media</link>
+      <guid>https://atvknox.github.io/#media</guid>
+      <description>Media ~/media Screenshot 2026-11-09 at 12.14.32 PM 2026-12-20 Screenshot_16-Dec_05-44-00_3235 2026-12-20 Screenshot_15-Dec_22-25-51_3514 2026-12-15 Screenshot_2026-10-24_13-14-53 2026-10-24 Screenshot_2026-10-23_01-29-19 2026-10-22 [ close ] (() =&gt; { const lightbox = document.getElementById(&apos;lightbox&apos;); const media = document.getElementById(&apos;lightbox-media&apos;); const meta = document.getElementById(&apos;lightbox-meta&apos;); const close = document.getElementById(&apos;lightbox-close&apos;); let previousFocus = null; function openLightbox(img) { previousFocus = img; const enlarged = document.createElement(&apos;img&apos;); enlarged.src = img.src; enlarged.alt = img.alt; media.replaceChildren(enlarged); meta.textContent = img.alt; lightbox.classList.add(&apos;open&apos;); lightbox.setAttribute(&apos;aria-hidden&apos;, &apos;false&apos;); document.body.style.overflow = &apos;hidden&apos;; close.focus(); } function closeLightbox() { lightbox.classList.remove(&apos;open&apos;); lightbox.setAttribute(&apos;aria-hidden&apos;, &apos;true&apos;); media.replaceChildren(); meta.textContent = &apos;&apos;; document.body.style.overflow = &apos;&apos;; if (previousFocus) previousFocus.focus(); } document.addEventListener(&apos;click&apos;, event =&gt; { const img = event.target.closest(&apos;.media-lightbox-trigger&apos;); if (img) openLightbox(img); }); document.addEventListener(&apos;keydown&apos;, event =&gt; { if (event.key === &apos;Escape&apos; &amp;&amp; lightbox.classList.contains(&apos;open&apos;)) { closeLightbox(); return; } if ((event.key === &apos;Enter&apos; || event.key === &apos; &apos;) &amp;&amp; event.target.matches(&apos;.media-lightbox-trigger&apos;)) { event.preventDefault(); openLightbox(event.target); } }); close.addEventListener(&apos;click&apos;, closeLightbox); lightbox.addEventListener(&apos;click&apos;, event =&gt; { if (event.target === lightbox) closeLightbox(); }); })();</description>
+    </item>
+  </channel>
+</rss>

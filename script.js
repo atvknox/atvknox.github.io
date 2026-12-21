@@ -88,7 +88,7 @@ if (skipBoot) {
 // Hash routing
 const validRoutes = [
     'home', 'about', 'devices', 'projects',
-    'playground', 'aur', 'contact'
+    'playground', 'aur', 'contact', 'blogs', 'media'
 ];
 
 const navItems = document.querySelectorAll('.nav a[data-route]');

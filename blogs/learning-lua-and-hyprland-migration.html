@@ -60,43 +60,27 @@
 <div id="boot" role="status" aria-live="polite"><div class="boot-box"><div class="boot-brand">丂</div><div class="boot-sub">Loading...</div><div class="boot-bar-row"><div class="boot-bar" id="boot-bar" aria-hidden="true"></div><div class="boot-pct" id="boot-pct">0%</div></div></div></div>
 <div id="site">
 <header class="topbar"><nav class="nav" aria-label="Primary"></nav></header>
-<main class="wrap"><pre># Learning Lua the Hard Way: Migrating My Hyprland Configuration
-
-This wasn't a migration I originally planned to do. It started with a warning that Hyprland 0.57 would stop reading the old configuration format. Since my setup was already heavily customized, I couldn't just start over with a fresh config.
-
-I was using JaKooLit's Hyprland dots as a base, with years of my own modifications layered on top. Naturally, I tried looking for an easier way to convert everything.
-
-That didn't go particularly well.
-
-I experimented with tools like `hyprconf2lua`, but automated conversion couldn't properly handle the amount of customization in my configuration. Things broke, settings went missing, and fixing the converted output became its own problem.
-
-So I decided to learn Lua and rewrite the configuration myself.
-
-I was learning the language while figuring out how to translate my existing Hyprland settings into its Lua configuration API. It was a bit of a mess initially, but eventually the configuration started taking shape.
-
-Instead of keeping everything in one enormous file, I split it into smaller modules:
-
-- `hyprland.lua` - main configuration entry point.
-- `settings.lua` - general settings.
-- `keybinds.lua` - keyboard shortcuts.
-- `decorations.lua` - borders, gaps and visual settings.
-- `windowrules.lua` - window-specific rules.
-- `autostart.lua` - startup applications.
-- `env.lua` - environment variables.
-- `monitors.lua` - monitor configuration.
-
-I didn't rewrite every script in Lua, either. The existing shell scripts and the rest of my desktop setup still had their own jobs.
-
-It took considerably more effort than running a conversion tool, but I ended up understanding my configuration much better than before.
-
-I went into this just wanting to keep my desktop working after an upcoming Hyprland change. I came out of it having learned a new language and rebuilt a fairly complicated configuration along the way.
-
-Not the migration I expected, but definitely a useful one.
-
----
-
-*Environment: Arch Linux · Hyprland · Lua · JaKooLit-based configuration*
-</pre></main>
+<main class="wrap"><article class="blog-article prose"><h1># Learning Lua the Hard Way: Migrating My Hyprland Configuration</h1><p>This wasn't a migration I originally planned to do. It started with a warning that Hyprland 0.57 would stop reading the old configuration format. Since my setup was already heavily customized, I couldn't just start over with a fresh config.</p>
+<p>I was using JaKooLit's Hyprland dots as a base, with years of my own modifications layered on top. Naturally, I tried looking for an easier way to convert everything.</p>
+<p>That didn't go particularly well.</p>
+<p>I experimented with tools like `hyprconf2lua`, but automated conversion couldn't properly handle the amount of customization in my configuration. Things broke, settings went missing, and fixing the converted output became its own problem.</p>
+<p>So I decided to learn Lua and rewrite the configuration myself.</p>
+<p>I was learning the language while figuring out how to translate my existing Hyprland settings into its Lua configuration API. It was a bit of a mess initially, but eventually the configuration started taking shape.</p>
+<p>Instead of keeping everything in one enormous file, I split it into smaller modules:</p>
+<p>- `hyprland.lua` - main configuration entry point.<br>
+- `settings.lua` - general settings.<br>
+- `keybinds.lua` - keyboard shortcuts.<br>
+- `decorations.lua` - borders, gaps and visual settings.<br>
+- `windowrules.lua` - window-specific rules.<br>
+- `autostart.lua` - startup applications.<br>
+- `env.lua` - environment variables.<br>
+- `monitors.lua` - monitor configuration.</p>
+<p>I didn't rewrite every script in Lua, either. The existing shell scripts and the rest of my desktop setup still had their own jobs.</p>
+<p>It took considerably more effort than running a conversion tool, but I ended up understanding my configuration much better than before.</p>
+<p>I went into this just wanting to keep my desktop working after an upcoming Hyprland change. I came out of it having learned a new language and rebuilt a fairly complicated configuration along the way.</p>
+<p>Not the migration I expected, but definitely a useful one.</p>
+<p>---</p>
+<p>*Environment: Arch Linux · Hyprland · Lua · JaKooLit-based configuration*</p></article></main>
 <footer><div>© 2026 丂hridhyan</div><div>Last updated: December 2026</div></footer>
 </div>
 <script src="/script.js"></script>

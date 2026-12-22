@@ -10,14 +10,186 @@
         <meta property="og:url" content="https://atvknox.github.io/blogs/realme-c11-cipheros-experiment.html">
         <meta property="og:site_name" content="丂hridhyan&#x27;s Home">
         <link rel="canonical" href="https://atvknox.github.io/blogs/realme-c11-cipheros-experiment.html">
-        <link rel="alternate" type="application/rss+xml"
-          title="丂hridhyan&#x27;s Home" href="/rss.xml">
+        <link rel="alternate" type="application/rss+xml" title="丂hridhyan&#x27;s Home" href="/rss.xml">
         <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
         <meta name="author" content="丂hridhyan">
         <meta name="description" content="丂hridhyan&#x27;s corner of the internet">
         <title># Getting a Realme C11 to Run CipherOS - 丂hridhyan&#x27;s Home</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100%' height='100%' rx='16' fill='%23000000' stroke='%23ffffff' stroke-width='4'/><text y='70' x='50' font-family='monospace' font-size='60' font-weight='bold' fill='%23ffffff' text-anchor='middle'>丂</text></svg>">
-        <link rel="stylesheet" href="/style.css">
+        <script data-xroutrz-integrity-fallback>
+(() => {
+    'use strict';
+
+    let displayed = false;
+
+    function isProtectedResource(resource) {
+        if (!(resource instanceof Element) || !resource.hasAttribute('integrity')) {
+            return false;
+        }
+
+        if (resource instanceof HTMLScriptElement) {
+            return resource.hasAttribute('src');
+        }
+
+        if (!(resource instanceof HTMLLinkElement) || !resource.hasAttribute('href')) {
+            return false;
+        }
+
+        const relations = resource.relList;
+        const preloadType = resource.as.toLowerCase();
+        return relations.contains('stylesheet')
+            || relations.contains('modulepreload')
+            || (relations.contains('preload')
+                && (preloadType === 'script' || preloadType === 'style'));
+    }
+
+    function showFailure(resource) {
+        if (displayed) return;
+        displayed = true;
+
+        const host = document.createElement('div');
+        host.id = 'xroutrz-integrity-failure';
+
+        const shadow = host.attachShadow({ mode: 'open' });
+        const style = document.createElement('style');
+        style.textContent = `
+            :host {
+                all: initial;
+                position: fixed;
+                inset: 0;
+                z-index: 2147483647;
+                display: block;
+                color-scheme: dark;
+            }
+            *, *::before, *::after { box-sizing: border-box; }
+            .backdrop {
+                width: 100%;
+                min-height: 100vh;
+                min-height: 100dvh;
+                display: grid;
+                place-items: center;
+                padding: 24px;
+                overflow: auto;
+                background: #050505;
+                color: #ededed;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            }
+            .panel {
+                width: min(100%, 640px);
+                padding: clamp(24px, 5vw, 40px);
+                border: 1px solid #555;
+                border-radius: 10px;
+                background: #0b0b0b;
+                box-shadow: 0 24px 80px rgb(0 0 0 / 55%);
+            }
+            .status {
+                margin: 0 0 12px;
+                color: #ff7777;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: .12em;
+            }
+            h1 {
+                margin: 0 0 18px;
+                color: #fff;
+                font-size: clamp(24px, 5vw, 34px);
+                line-height: 1.15;
+                overflow-wrap: anywhere;
+            }
+            p {
+                margin: 0 0 14px;
+                color: #c8c8c8;
+                font-size: 14px;
+                line-height: 1.7;
+            }
+            .resource {
+                display: block;
+                margin: 18px 0;
+                padding: 12px;
+                overflow-wrap: anywhere;
+                border: 1px solid #333;
+                border-radius: 6px;
+                background: #111;
+                color: #ddd;
+                font-size: 12px;
+            }
+            button {
+                margin-top: 8px;
+                padding: 10px 16px;
+                border: 1px solid #888;
+                border-radius: 5px;
+                background: #eee;
+                color: #090909;
+                font: inherit;
+                font-size: 13px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+            button:hover { background: #fff; }
+            button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+        `;
+
+        const backdrop = document.createElement('div');
+        backdrop.className = 'backdrop';
+
+        const panel = document.createElement('main');
+        panel.className = 'panel';
+        panel.setAttribute('role', 'alert');
+        panel.setAttribute('aria-labelledby', 'xroutrz-integrity-title');
+
+        const status = document.createElement('p');
+        status.className = 'status';
+        status.textContent = 'RESOURCE INTEGRITY FAILURE';
+
+        const heading = document.createElement('h1');
+        heading.id = 'xroutrz-integrity-title';
+        heading.textContent = 'UNTRUSTED RESOURCE';
+
+        const explanation = document.createElement('p');
+        explanation.textContent =
+            'A protected script or stylesheet failed to load or did not match its expected SHA-256 digest.';
+
+
+        const resourceLabel = document.createElement('code');
+        resourceLabel.className = 'resource';
+        let resourceName = resource.getAttribute('src')
+            || resource.getAttribute('href')
+            || 'Unknown protected resource';
+        try {
+            const pathname = new URL(resourceName, document.baseURI).pathname;
+            resourceName = pathname.split('/').filter(Boolean).pop() || pathname || resourceName;
+        } catch {
+            // Keep the original attribute value if it is not a valid URL.
+        }
+        resourceLabel.textContent = resourceName;
+
+        const advice = document.createElement('p');
+        advice.textContent =
+            'Reload the page. If this keeps happening, contact the site administrator.';
+
+        const reload = document.createElement('button');
+        reload.type = 'button';
+        reload.textContent = 'Reload page';
+        reload.addEventListener('click', () => window.location.reload());
+
+        panel.append(status, heading, explanation, resourceLabel, advice, reload);
+        backdrop.append(panel);
+        shadow.append(style, backdrop);
+        document.documentElement.append(host);
+        reload.focus();
+    }
+
+    function handleResourceError(event) {
+        if (isProtectedResource(event.target)) {
+            showFailure(event.target);
+        }
+    }
+
+    // Resource load errors do not bubble; capture them at the window.
+    window.addEventListener('error', handleResourceError, true);
+})();
+</script>
+<link rel="stylesheet" href="/style.19842be14fec57376e3a6eff575b52f65e555c396617aaa1fa3874eef83a54da.css" integrity="sha256-GYQr4U/sVzduOm7/V1tS9l5VXDlmF6qh+jh07vg6VNo=" crossorigin="anonymous">
         <script>
             (() => {
                 const key = "ssg-internal-navigation";
@@ -190,7 +362,7 @@
         </noscript>
     </head>
     <body data-routing="multi">
-        <input type="checkbox" id="nojs-ok" hidden aria-label="Proceed without JavaScript">
+        <input type="checkbox" id="nojs-ok" hidden  aria-label="Proceed without JavaScript">
         <div class="nojs-gate" role="alertdialog" aria-labelledby="nojs-title" hidden>
             <div class="nojs-box"><h2 id="nojs-title">JavaScript is disabled</h2><p>Proceed without it?</p><ul>
                     <li>All sections are shown on one page.</li>
@@ -212,9 +384,10 @@
             <header class="topbar">
                 <nav class="nav" aria-label="Primary"></nav>
             </header>
-            <main class="wrap">
-                <article class="blog-article prose">
+            <main class="wrap"><a class="back-link" href="/blogs/" data-back>← Back</a>
+<article class="blog-article prose">
                     <h1># Getting a Realme C11 to Run CipherOS</h1>
+                    <p class="entry-meta">2026-12-15</p>
                     <p>*An account of working on a friend's Realme C11 (RMX2185), from a locked stock device to TWRP, an unlocked bootloader, and a custom ROM.*</p>
                     <p>The Realme C11 isn't exactly an exciting device on paper. It's a 2020 budget phone with a MediaTek Helio G35, and the particular unit I was working on was running Realme's stock Android 10 firmware.</p>
                     <p>But that was kind of the point. I wanted to see how far I could take a device that wasn't particularly friendly to modification.</p>
@@ -281,13 +454,12 @@
                     <p>*ROM: CipherOS 3.2 EXODUS Official Vanilla*</p>
                     <p>*Recovery: TWRP*</p>
                     <p>*Root: Magisk*</p>
-                </article>
-            </main>
+                </article></main>
             <footer>
                 <div>© 2026 丂hridhyan</div>
                 <div>Last updated: December 2026</div>
             </footer>
         </div>
-        <script src="/script.js"></script>
+        <script src="/script.7e8c84d989bc4e7afce1cbc8671fac59ebb1d0543058b124d8d5d5c14bb5ab86.js" integrity="sha256-foyE2Ym8Tnr84cvIZx+sWeux0FQwWLEk2NXVwUu1q4Y=" crossorigin="anonymous"></script>
     </body>
 </html>

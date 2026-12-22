@@ -10,14 +10,186 @@
         <meta property="og:url" content="https://atvknox.github.io/">
         <meta property="og:site_name" content="丂hridhyan&#x27;s home">
         <link rel="canonical" href="https://atvknox.github.io/">
-        <link rel="alternate" type="application/rss+xml"
-          title="丂hridhyan&#x27;s home" href="/rss.xml">
+        <link rel="alternate" type="application/rss+xml" title="丂hridhyan&#x27;s home" href="/rss.xml">
         <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
         <meta name="author" content="丂hridhyan">
         <meta name="description" content="丂hridhyan&#x27;s corner of the internet">
         <title>丂hridhyan&#x27;s home</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100%' height='100%' rx='16' fill='%23000000' stroke='%23ffffff' stroke-width='4'/><text y='70' x='50' font-family='monospace' font-size='60' font-weight='bold' fill='%23ffffff' text-anchor='middle'>丂</text></svg>">
-        <link rel="stylesheet" href="/style.css">
+        <script data-xroutrz-integrity-fallback>
+(() => {
+    'use strict';
+
+    let displayed = false;
+
+    function isProtectedResource(resource) {
+        if (!(resource instanceof Element) || !resource.hasAttribute('integrity')) {
+            return false;
+        }
+
+        if (resource instanceof HTMLScriptElement) {
+            return resource.hasAttribute('src');
+        }
+
+        if (!(resource instanceof HTMLLinkElement) || !resource.hasAttribute('href')) {
+            return false;
+        }
+
+        const relations = resource.relList;
+        const preloadType = resource.as.toLowerCase();
+        return relations.contains('stylesheet')
+            || relations.contains('modulepreload')
+            || (relations.contains('preload')
+                && (preloadType === 'script' || preloadType === 'style'));
+    }
+
+    function showFailure(resource) {
+        if (displayed) return;
+        displayed = true;
+
+        const host = document.createElement('div');
+        host.id = 'xroutrz-integrity-failure';
+
+        const shadow = host.attachShadow({ mode: 'open' });
+        const style = document.createElement('style');
+        style.textContent = `
+            :host {
+                all: initial;
+                position: fixed;
+                inset: 0;
+                z-index: 2147483647;
+                display: block;
+                color-scheme: dark;
+            }
+            *, *::before, *::after { box-sizing: border-box; }
+            .backdrop {
+                width: 100%;
+                min-height: 100vh;
+                min-height: 100dvh;
+                display: grid;
+                place-items: center;
+                padding: 24px;
+                overflow: auto;
+                background: #050505;
+                color: #ededed;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            }
+            .panel {
+                width: min(100%, 640px);
+                padding: clamp(24px, 5vw, 40px);
+                border: 1px solid #555;
+                border-radius: 10px;
+                background: #0b0b0b;
+                box-shadow: 0 24px 80px rgb(0 0 0 / 55%);
+            }
+            .status {
+                margin: 0 0 12px;
+                color: #ff7777;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: .12em;
+            }
+            h1 {
+                margin: 0 0 18px;
+                color: #fff;
+                font-size: clamp(24px, 5vw, 34px);
+                line-height: 1.15;
+                overflow-wrap: anywhere;
+            }
+            p {
+                margin: 0 0 14px;
+                color: #c8c8c8;
+                font-size: 14px;
+                line-height: 1.7;
+            }
+            .resource {
+                display: block;
+                margin: 18px 0;
+                padding: 12px;
+                overflow-wrap: anywhere;
+                border: 1px solid #333;
+                border-radius: 6px;
+                background: #111;
+                color: #ddd;
+                font-size: 12px;
+            }
+            button {
+                margin-top: 8px;
+                padding: 10px 16px;
+                border: 1px solid #888;
+                border-radius: 5px;
+                background: #eee;
+                color: #090909;
+                font: inherit;
+                font-size: 13px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+            button:hover { background: #fff; }
+            button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+        `;
+
+        const backdrop = document.createElement('div');
+        backdrop.className = 'backdrop';
+
+        const panel = document.createElement('main');
+        panel.className = 'panel';
+        panel.setAttribute('role', 'alert');
+        panel.setAttribute('aria-labelledby', 'xroutrz-integrity-title');
+
+        const status = document.createElement('p');
+        status.className = 'status';
+        status.textContent = 'RESOURCE INTEGRITY FAILURE';
+
+        const heading = document.createElement('h1');
+        heading.id = 'xroutrz-integrity-title';
+        heading.textContent = 'UNTRUSTED RESOURCE';
+
+        const explanation = document.createElement('p');
+        explanation.textContent =
+            'A protected script or stylesheet failed to load or did not match its expected SHA-256 digest.';
+
+
+        const resourceLabel = document.createElement('code');
+        resourceLabel.className = 'resource';
+        let resourceName = resource.getAttribute('src')
+            || resource.getAttribute('href')
+            || 'Unknown protected resource';
+        try {
+            const pathname = new URL(resourceName, document.baseURI).pathname;
+            resourceName = pathname.split('/').filter(Boolean).pop() || pathname || resourceName;
+        } catch {
+            // Keep the original attribute value if it is not a valid URL.
+        }
+        resourceLabel.textContent = resourceName;
+
+        const advice = document.createElement('p');
+        advice.textContent =
+            'Reload the page. If this keeps happening, contact the site administrator.';
+
+        const reload = document.createElement('button');
+        reload.type = 'button';
+        reload.textContent = 'Reload page';
+        reload.addEventListener('click', () => window.location.reload());
+
+        panel.append(status, heading, explanation, resourceLabel, advice, reload);
+        backdrop.append(panel);
+        shadow.append(style, backdrop);
+        document.documentElement.append(host);
+        reload.focus();
+    }
+
+    function handleResourceError(event) {
+        if (isProtectedResource(event.target)) {
+            showFailure(event.target);
+        }
+    }
+
+    // Resource load errors do not bubble; capture them at the window.
+    window.addEventListener('error', handleResourceError, true);
+})();
+</script>
+<link rel="stylesheet" href="/style.19842be14fec57376e3a6eff575b52f65e555c396617aaa1fa3874eef83a54da.css" integrity="sha256-GYQr4U/sVzduOm7/V1tS9l5VXDlmF6qh+jh07vg6VNo=" crossorigin="anonymous">
         <script>
             (() => {
                 const key = "ssg-internal-navigation";
@@ -190,7 +362,7 @@
         </noscript>
     </head>
     <body data-routing="spa">
-        <input type="checkbox" id="nojs-ok" hidden aria-label="Proceed without JavaScript">
+        <input type="checkbox" id="nojs-ok" hidden  aria-label="Proceed without JavaScript">
         <div class="nojs-gate" role="alertdialog" aria-labelledby="nojs-title" hidden>
             <div class="nojs-box"><h2 id="nojs-title">JavaScript is disabled</h2><p>Proceed without it?</p><ul>
                     <li>All sections are shown on one page.</li>
@@ -216,13 +388,40 @@
                 <section class="view active" id="view-home">
                     <noscript><span class="jump" id="home"></span></noscript>
                     <div class="home-grid">
-                        <div class="avatar-wrap"><img src="cat-saber.png" alt="Cat holding a lightsaber"></div>
+                        <div class="avatar-wrap"><img src="cat-saber.212ad2a5e3fdac45d2f93a3c9c049d9a2d4b83d4a0f59cab5537276a2024dce5.png" alt="Cat holding a lightsaber"></div>
                         <div class="hero-copy">
                             <h1>Hi, I&#x27;m 丂hridhyan</h1>
                             <p class="sub">A student from Asia, a GNU&#x2f;Linux user and an occasional hardware abuser</p>
                         </div>
                     </div>
-                    <div class="home-columns"><div class="cards-grid"><a href="#about" class="card" data-route="about"><div class="card-header"><span class="card-icon">01</span><span>About Me</span></div><p>What I&#x27;m interested in, what I tinker with, and why I keep breaking things.</p><div class="card-cta">→ Learn more...</div></a><a href="#devices" class="card" data-route="devices"><div class="card-header"><span class="card-icon">02</span><span>Devices</span></div><p>Hardware I own and the operating systems running on it.</p><div class="card-cta">→ Browse devices...</div></a><a href="#projects" class="card" data-route="projects"><div class="card-header"><span class="card-icon">03</span><span>Projects</span></div><p>Workspace experiments, configurations, packaging and Android work.</p><div class="card-cta">→ View projects...</div></a><a href="#contact" class="card" data-route="contact"><div class="card-header"><span class="card-icon">04</span><span>Contact</span></div><p>GitHub, Codeberg, AUR and email.</p><div class="card-cta">→ Get in touch...</div></a></div><a href="#blogs" class="feed-panel blog-panel" aria-label="Open blog posts">
+                    <div class="home-columns">
+      <div class="cards-grid">
+        <a href="#about" class="card" data-route="about"><div class="card-header"><span class="card-icon">01</span><span>About Me</span></div>
+          
+          <p>What I&#x27;m interested in, what I tinker with, and why I keep breaking things.</p>
+          
+        <div class="card-cta">→ Learn more...</div></a>
+
+        <a href="#devices" class="card" data-route="devices"><div class="card-header"><span class="card-icon">02</span><span>Devices</span></div>
+          
+          <p>Hardware I own and the operating systems running on it.</p>
+          
+        <div class="card-cta">→ Browse devices...</div></a>
+
+        <a href="#projects" class="card" data-route="projects"><div class="card-header"><span class="card-icon">03</span><span>Projects</span></div>
+          
+          <p>Workspace experiments, configurations, packaging and Android work.</p>
+          
+        <div class="card-cta">→ View projects...</div></a>
+
+        <a href="#contact" class="card" data-route="contact"><div class="card-header"><span class="card-icon">04</span><span>Contact</span></div>
+          
+          <p>GitHub, Codeberg, AUR and email.</p>
+          
+        <div class="card-cta">→ Get in touch...</div></a>
+      </div>
+
+      <a href="#blogs" class="feed-panel blog-panel" aria-label="Open blog posts">
     <h3>Blog <span>&#x2f;blogs&#x2f; ↗</span></h3>
     <div class="feed-scroll" id="home-blog-preview">
                                 <div class="feed-item">
@@ -230,7 +429,9 @@
                                     <div class="feed-item-meta">reading blogs/</div>
                                 </div>
                             </div>
-</a><a href="#media" class="feed-panel media-panel" aria-label="Open media gallery">
+</a>
+
+      <a href="#media" class="feed-panel media-panel" aria-label="Open media gallery">
     <h3>Media <span>&#x2f;media&#x2f; ↗</span></h3>
     <div class="media-scroll-h" id="home-media-preview">
                                 <div class="feed-item media-card">
@@ -238,7 +439,8 @@
                                     <div class="feed-item-meta">reading media/</div>
                                 </div>
                             </div>
-</a></div>
+</a>
+    </div>
                 </section>
                 <section class="view" id="view-about">
                     <noscript><span class="jump" id="about"></span></noscript>
@@ -259,7 +461,28 @@
                     <div class="page-panel prose">
                         <div class="page-header"><h2>Devices</h2><span class="meta">~&#x2f;devices</span></div>
                         <h3>Device Matrix</h3>
-                        <table><thead><tr><th>Device</th><th>Current OS</th><th>Previous experiments</th><th>Notes</th></tr></thead><tr><td data-label="Device">HP 247 G8</td><td data-label="Current OS">Arch Linux + Hyprland</td><td data-label="Previous experiments">Windows 11, Windhawk :lol:</td><td data-label="Notes">Ryzen 5 3500U, 8GB DDR4-2400, Phison E13 512GB NVMe</td></tr><tr><td data-label="Device">Redmi 7A (pine)</td><td data-label="Current OS">&#x2f;e&#x2f;OS (Android 15) + Magisk</td><td data-label="Previous experiments">Ubuntu Touch attempt, Evolution X, crDroid</td><td data-label="Notes">Snapdragon 439, 2GB&#x2f;32GB; VoLTE didn&#x27;t work on UT</td></tr></table>
+                        <table>
+      <thead><tr>
+        <th>Device</th>
+        <th>Current OS</th>
+        <th>Previous experiments</th>
+        <th>Notes</th>
+      </tr></thead>
+
+      <tr>
+        <td data-label="Device">HP 247 G8</td>
+        <td data-label="Current OS">Arch Linux + Hyprland</td>
+        <td data-label="Previous experiments">Windows 11, Windhawk :lol:</td>
+        <td data-label="Notes">Ryzen 5 3500U, 8GB DDR4-2400, Phison E13 512GB NVMe</td>
+      </tr>
+
+      <tr>
+        <td data-label="Device">Redmi 7A (pine)</td>
+        <td data-label="Current OS">&#x2f;e&#x2f;OS (Android 15) + Magisk</td>
+        <td data-label="Previous experiments">Ubuntu Touch attempt, Evolution X, crDroid</td>
+        <td data-label="Notes">Snapdragon 439, 2GB&#x2f;32GB; VoLTE didn&#x27;t work on UT</td>
+      </tr>
+    </table>
                         <h3>HP 247 G8 — hardware</h3>
                         <ul>
                             <li><strong>CPU:</strong> AMD Ryzen 5 3500U (4 cores &#x2f; 8 threads)</li>
@@ -298,7 +521,63 @@
                     <noscript><span class="jump" id="aur"></span></noscript>
                     <div class="page-panel prose">
                         <div class="page-header"><h2>AUR Packaging</h2><span class="meta">~&#x2f;aur</span></div>
-                        <table><thead><tr><th>Package</th><th>Version</th><th>Votes</th><th>Description</th></tr></thead><tr><td data-label="Package"><code>bixsync-bin</code></td><td data-label="Version">---</td><td data-label="Votes">1</td><td data-label="Description">A lightweight, peer-to-peer LAN folder synchronization tool written in Rust</td></tr><tr><td data-label="Package"><code>blackarch-wallpapers-git</code></td><td data-label="Version">1.r0.g0000000-1</td><td data-label="Votes">0</td><td data-label="Description">Official BlackArch Linux wallpapers (git version)</td></tr><tr><td data-label="Package"><code>blackarch-xfce-theme-git</code></td><td data-label="Version">r15.996cb2d-1</td><td data-label="Votes">0</td><td data-label="Description">BlackArch GTK, Xfwm4, and Plank themes for XFCE</td></tr><tr><td data-label="Package"><code>fts</code></td><td data-label="Version">---</td><td data-label="Votes">1</td><td data-label="Description">A lightweight CLI tool and TUI application for fast local-network file transfers and communication</td></tr><tr><td data-label="Package"><code>blackarch-wallpapers</code></td><td data-label="Version">1-1</td><td data-label="Votes">1</td><td data-label="Description">BlackArch Linux wallpapers</td></tr><tr><td data-label="Package"><code>linux_logo</code></td><td data-label="Version">6.01-2</td><td data-label="Votes">3</td><td data-label="Description">Text-based logo and system information program</td></tr><tr><td data-label="Package"><code>artanis</code></td><td data-label="Version">1.3.0-11</td><td data-label="Votes">8</td><td data-label="Description">A fast monolithic web-framework of Scheme</td></tr></table>
+                        <table>
+      <thead><tr>
+        <th>Package</th>
+        <th>Version</th>
+        <th>Votes</th>
+        <th>Description</th>
+      </tr></thead>
+
+      <tr>
+        <td data-label="Package"><code>bixsync-bin</code></td>
+        <td data-label="Version">---</td>
+        <td data-label="Votes">1</td>
+        <td data-label="Description">A lightweight, peer-to-peer LAN folder synchronization tool written in Rust</td>
+      </tr>
+
+      <tr>
+        <td data-label="Package"><code>blackarch-wallpapers-git</code></td>
+        <td data-label="Version">1.r0.g0000000-1</td>
+        <td data-label="Votes">0</td>
+        <td data-label="Description">Official BlackArch Linux wallpapers (git version)</td>
+      </tr>
+
+      <tr>
+        <td data-label="Package"><code>blackarch-xfce-theme-git</code></td>
+        <td data-label="Version">r15.996cb2d-1</td>
+        <td data-label="Votes">0</td>
+        <td data-label="Description">BlackArch GTK, Xfwm4, and Plank themes for XFCE</td>
+      </tr>
+
+      <tr>
+        <td data-label="Package"><code>fts</code></td>
+        <td data-label="Version">---</td>
+        <td data-label="Votes">1</td>
+        <td data-label="Description">A lightweight CLI tool and TUI application for fast local-network file transfers and communication</td>
+      </tr>
+
+      <tr>
+        <td data-label="Package"><code>blackarch-wallpapers</code></td>
+        <td data-label="Version">1-1</td>
+        <td data-label="Votes">1</td>
+        <td data-label="Description">BlackArch Linux wallpapers</td>
+      </tr>
+
+      <tr>
+        <td data-label="Package"><code>linux_logo</code></td>
+        <td data-label="Version">6.01-2</td>
+        <td data-label="Votes">3</td>
+        <td data-label="Description">Text-based logo and system information program</td>
+      </tr>
+
+      <tr>
+        <td data-label="Package"><code>artanis</code></td>
+        <td data-label="Version">1.3.0-11</td>
+        <td data-label="Votes">8</td>
+        <td data-label="Description">A fast monolithic web-framework of Scheme</td>
+      </tr>
+    </table>
                     </div>
                 </section>
                 <section class="view" id="view-contact">
@@ -314,36 +593,36 @@
                         </ul>
                     </div>
                 </section>
-                <section class="view" id="view-blogs">
-                    <noscript><span class="jump" id="blogs"></span></noscript>
-                    <div class="page-panel prose">
+                <section class="view" id="view-blogs"><noscript><span class="jump" id="blogs"></span></noscript>
+<a class="back-link" href="/" data-back>← Back</a>
+<div class="page-panel prose">
                         <div class="page-header"><h2>Blog</h2><span class="meta">~/blogs</span></div>
                         <div class="blog-list">
 
 <a class="blog-entry" href="/blogs/learning-lua-and-hyprland-migration.html">
 <h3># Learning Lua the Hard Way: Migrating My Hyprland Configuration</h3>
 <div class="entry-meta">2026-12-20</div>
-<p></p>
+<p>This wasn&#x27;t a migration I originally planned to do. It started with a warning that Hyprland 0.57 would stop reading the old configuration format. Since my setup was already heavily customized, I couldn&#x27;t just start over </p>
 </a>
 
 <a class="blog-entry" href="/blogs/ubuntu-touch-redmi-7a.html">
 <h3>Ubuntu Touch on the Redmi 7A:</h3>
 <div class="entry-meta">2026-12-20</div>
-<p></p>
+<p>I don&#x27;t even remember exactly what made me try Ubuntu Touch on the Redmi 7A, but knowing myself, I was probably just looking for another operating system to mess around with. The Redmi 7A is a pretty old entry-level devi</p>
 </a>
 
 <a class="blog-entry" href="/blogs/realme-c11-cipheros-experiment.html">
 <h3># Getting a Realme C11 to Run CipherOS</h3>
 <div class="entry-meta">2026-12-15</div>
-<p></p>
+<p>*An account of working on a friend&#x27;s Realme C11 (RMX2185), from a locked stock device to TWRP, an unlocked bootloader, and a custom ROM.* The Realme C11 isn&#x27;t exactly an exciting device on paper. It&#x27;s a 2020 budget phone</p>
 </a>
 
 </div>
                     </div>
-                </section>
-                <section class="view" id="view-media">
-                    <noscript><span class="jump" id="media"></span></noscript>
-                    <div class="page-panel prose">
+</section>
+                <section class="view" id="view-media"><noscript><span class="jump" id="media"></span></noscript>
+<a class="back-link" href="/" data-back>← Back</a>
+<div class="page-panel prose">
                         <div class="page-header">
 <h2>Media</h2>
 <span class="meta">~/media</span>
@@ -352,14 +631,7 @@
                             <div class="media-tile">
                                 <div class="media-box">
 
-<img
-  src="/media/Screenshot 2026-11-09 at 12.14.32 PM.png"
-  alt="Screenshot 2026-11-09 at 12.14.32 PM"
-  loading="lazy"
-  tabindex="0"
-  role="button"
-  aria-label="View Screenshot 2026-11-09 at 12.14.32 PM"
-  class="media-lightbox-trigger">
+<img src="/media/Screenshot%202026-11-09%20at%2012.14.32%20PM.17ae22c0180cebe8f3c3da6dbff4db1adc2babb824b7972ac3c19258500c8fbb.png" alt="Screenshot 2026-11-09 at 12.14.32 PM" loading="lazy" tabindex="0" role="button" aria-label="View Screenshot 2026-11-09 at 12.14.32 PM" class="media-lightbox-trigger">
 
 </div>
                                 <div class="media-caption">
@@ -370,14 +642,7 @@
                             <div class="media-tile">
                                 <div class="media-box">
 
-<img
-  src="/media/Screenshot_16-Dec_05-44-00_3235.png"
-  alt="Screenshot_16-Dec_05-44-00_3235"
-  loading="lazy"
-  tabindex="0"
-  role="button"
-  aria-label="View Screenshot_16-Dec_05-44-00_3235"
-  class="media-lightbox-trigger">
+<img src="/media/Screenshot_16-Dec_05-44-00_3235.e365921a1f4fceb6b8971821def570074176753e4aef18965abb159fd61c1d76.png" alt="Screenshot_16-Dec_05-44-00_3235" loading="lazy" tabindex="0" role="button" aria-label="View Screenshot_16-Dec_05-44-00_3235" class="media-lightbox-trigger">
 
 </div>
                                 <div class="media-caption">
@@ -388,14 +653,7 @@
                             <div class="media-tile">
                                 <div class="media-box">
 
-<img
-  src="/media/Screenshot_15-Dec_22-25-51_3514.png"
-  alt="Screenshot_15-Dec_22-25-51_3514"
-  loading="lazy"
-  tabindex="0"
-  role="button"
-  aria-label="View Screenshot_15-Dec_22-25-51_3514"
-  class="media-lightbox-trigger">
+<img src="/media/Screenshot_15-Dec_22-25-51_3514.c369ae8270cb9333b32ff41cb695bd53bc4311d93f3d9ba33fc13209a22a2234.png" alt="Screenshot_15-Dec_22-25-51_3514" loading="lazy" tabindex="0" role="button" aria-label="View Screenshot_15-Dec_22-25-51_3514" class="media-lightbox-trigger">
 
 </div>
                                 <div class="media-caption">
@@ -406,14 +664,7 @@
                             <div class="media-tile">
                                 <div class="media-box">
 
-<img
-  src="/media/Screenshot_2026-10-24_13-14-53.png"
-  alt="Screenshot_2026-10-24_13-14-53"
-  loading="lazy"
-  tabindex="0"
-  role="button"
-  aria-label="View Screenshot_2026-10-24_13-14-53"
-  class="media-lightbox-trigger">
+<img src="/media/Screenshot_2026-10-24_13-14-53.a74794a595e0455e0617eed45dd7015c768e71c83c1c66ad33ba295762476aa7.png" alt="Screenshot_2026-10-24_13-14-53" loading="lazy" tabindex="0" role="button" aria-label="View Screenshot_2026-10-24_13-14-53" class="media-lightbox-trigger">
 
 </div>
                                 <div class="media-caption">
@@ -424,14 +675,7 @@
                             <div class="media-tile">
                                 <div class="media-box">
 
-<img
-  src="/media/Screenshot_2026-10-23_01-29-19.png"
-  alt="Screenshot_2026-10-23_01-29-19"
-  loading="lazy"
-  tabindex="0"
-  role="button"
-  aria-label="View Screenshot_2026-10-23_01-29-19"
-  class="media-lightbox-trigger">
+<img src="/media/Screenshot_2026-10-23_01-29-19.d3de60c31e25f93124552023b505869dc52760f08b8b32373d6763a351393ef1.png" alt="Screenshot_2026-10-23_01-29-19" loading="lazy" tabindex="0" role="button" aria-label="View Screenshot_2026-10-23_01-29-19" class="media-lightbox-trigger">
 
 </div>
                                 <div class="media-caption">
@@ -441,18 +685,16 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Media lightbox -->
-                    <div class="lightbox" id="lightbox"
-     role="dialog" aria-modal="true"
-     aria-label="Image viewer" aria-hidden="true">
-<button class="lightbox-close" id="lightbox-close"
-        type="button">[ close ]</button>
+<!-- Media lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+<button class="lightbox-close" id="lightbox-close" type="button">[ close ]</button>
 <div class="lightbox-inner">
                             <div class="lightbox-media" id="lightbox-media"></div>
                             <div class="lightbox-meta" id="lightbox-meta"></div>
                         </div>
 </div>
-                    <script>
+
+<script>
                         (() => {
                             const lightbox = document.getElementById("lightbox");
                             const media = document.getElementById("lightbox-media");
@@ -513,14 +755,13 @@
                                 if (event.target === lightbox) closeLightbox();
                             });
                         })();
-                    </script>
-                </section>
+                    </script></section>
             </main>
             <footer>
                 <div>© 2026 丂hridhyan</div>
                 <div>Last updated: December 2026</div>
             </footer>
         </div>
-        <script src="/script.js"></script>
+        <script src="/script.7e8c84d989bc4e7afce1cbc8671fac59ebb1d0543058b124d8d5d5c14bb5ab86.js" integrity="sha256-foyE2Ym8Tnr84cvIZx+sWeux0FQwWLEk2NXVwUu1q4Y=" crossorigin="anonymous"></script>
     </body>
 </html>

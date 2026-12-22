@@ -1,32 +1,37 @@
 [
   {
     "date": "2026-12-20",
-    "file": "Screenshot 2026-11-09 at 12.14.32 PM.png",
+    "file": "Screenshot 2026-11-09 at 12.14.32 PM.17ae22c0180cebe8f3c3da6dbff4db1adc2babb824b7972ac3c19258500c8fbb.png",
     "kind": "media",
-    "title": "Screenshot 2026-11-09 at 12.14.32 PM"
+    "title": "Screenshot 2026-11-09 at 12.14.32 PM",
+    "url_path": "/media/Screenshot%202026-11-09%20at%2012.14.32%20PM.png"
   },
   {
     "date": "2026-12-20",
-    "file": "Screenshot_16-Dec_05-44-00_3235.png",
+    "file": "Screenshot_16-Dec_05-44-00_3235.e365921a1f4fceb6b8971821def570074176753e4aef18965abb159fd61c1d76.png",
     "kind": "media",
-    "title": "Screenshot_16-Dec_05-44-00_3235"
+    "title": "Screenshot_16-Dec_05-44-00_3235",
+    "url_path": "/media/Screenshot_16-Dec_05-44-00_3235.png"
   },
   {
     "date": "2026-12-15",
-    "file": "Screenshot_15-Dec_22-25-51_3514.png",
+    "file": "Screenshot_15-Dec_22-25-51_3514.c369ae8270cb9333b32ff41cb695bd53bc4311d93f3d9ba33fc13209a22a2234.png",
     "kind": "media",
-    "title": "Screenshot_15-Dec_22-25-51_3514"
+    "title": "Screenshot_15-Dec_22-25-51_3514",
+    "url_path": "/media/Screenshot_15-Dec_22-25-51_3514.png"
   },
   {
     "date": "2026-10-24",
-    "file": "Screenshot_2026-10-24_13-14-53.png",
+    "file": "Screenshot_2026-10-24_13-14-53.a74794a595e0455e0617eed45dd7015c768e71c83c1c66ad33ba295762476aa7.png",
     "kind": "media",
-    "title": "Screenshot_2026-10-24_13-14-53"
+    "title": "Screenshot_2026-10-24_13-14-53",
+    "url_path": "/media/Screenshot_2026-10-24_13-14-53.png"
   },
   {
     "date": "2026-10-22",
-    "file": "Screenshot_2026-10-23_01-29-19.png",
+    "file": "Screenshot_2026-10-23_01-29-19.d3de60c31e25f93124552023b505869dc52760f08b8b32373d6763a351393ef1.png",
     "kind": "media",
-    "title": "Screenshot_2026-10-23_01-29-19"
+    "title": "Screenshot_2026-10-23_01-29-19",
+    "url_path": "/media/Screenshot_2026-10-23_01-29-19.png"
   }
 ]

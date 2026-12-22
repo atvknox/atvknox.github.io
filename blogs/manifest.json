@@ -1,20 +1,26 @@
 [
   {
     "date": "2026-12-20",
+    "excerpt": "This wasn't a migration I originally planned to do. It started with a warning that Hyprland 0.57 would stop reading the old configuration format. Since my setup was already heavily customized, I couldn't just start over ",
     "file": "learning-lua-and-hyprland-migration.html",
     "kind": "blogs",
-    "title": "# Learning Lua the Hard Way: Migrating My Hyprland Configuration"
+    "title": "# Learning Lua the Hard Way: Migrating My Hyprland Configuration",
+    "url_path": "/blogs/learning-lua-and-hyprland-migration.html"
   },
   {
     "date": "2026-12-20",
+    "excerpt": "I don't even remember exactly what made me try Ubuntu Touch on the Redmi 7A, but knowing myself, I was probably just looking for another operating system to mess around with. The Redmi 7A is a pretty old entry-level devi",
     "file": "ubuntu-touch-redmi-7a.html",
     "kind": "blogs",
-    "title": "Ubuntu Touch on the Redmi 7A:"
+    "title": "Ubuntu Touch on the Redmi 7A:",
+    "url_path": "/blogs/ubuntu-touch-redmi-7a.html"
   },
   {
     "date": "2026-12-15",
+    "excerpt": "*An account of working on a friend's Realme C11 (RMX2185), from a locked stock device to TWRP, an unlocked bootloader, and a custom ROM.* The Realme C11 isn't exactly an exciting device on paper. It's a 2020 budget phone",
     "file": "realme-c11-cipheros-experiment.html",
     "kind": "blogs",
-    "title": "# Getting a Realme C11 to Run CipherOS"
+    "title": "# Getting a Realme C11 to Run CipherOS",
+    "url_path": "/blogs/realme-c11-cipheros-experiment.html"
   }
 ]

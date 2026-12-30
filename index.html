@@ -14,182 +14,9 @@
         <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
         <meta name="author" content="丂hridhyan">
         <meta name="description" content="丂hridhyan&#x27;s corner of the internet">
-        <title>丂hridhyan&#x27;s home</title>
+        <title>5hridhyan&#x27;s home</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100%' height='100%' rx='16' fill='%23000000' stroke='%23ffffff' stroke-width='4'/><text y='70' x='50' font-family='monospace' font-size='60' font-weight='bold' fill='%23ffffff' text-anchor='middle'>丂</text></svg>">
-        <script data-xroutrz-integrity-fallback>
-(() => {
-    'use strict';
-
-    let displayed = false;
-
-    function isProtectedResource(resource) {
-        if (!(resource instanceof Element) || !resource.hasAttribute('integrity')) {
-            return false;
-        }
-
-        if (resource instanceof HTMLScriptElement) {
-            return resource.hasAttribute('src');
-        }
-
-        if (!(resource instanceof HTMLLinkElement) || !resource.hasAttribute('href')) {
-            return false;
-        }
-
-        const relations = resource.relList;
-        const preloadType = resource.as.toLowerCase();
-        return relations.contains('stylesheet')
-            || relations.contains('modulepreload')
-            || (relations.contains('preload')
-                && (preloadType === 'script' || preloadType === 'style'));
-    }
-
-    function showFailure(resource) {
-        if (displayed) return;
-        displayed = true;
-
-        const host = document.createElement('div');
-        host.id = 'xroutrz-integrity-failure';
-
-        const shadow = host.attachShadow({ mode: 'open' });
-        const style = document.createElement('style');
-        style.textContent = `
-            :host {
-                all: initial;
-                position: fixed;
-                inset: 0;
-                z-index: 2147483647;
-                display: block;
-                color-scheme: dark;
-            }
-            *, *::before, *::after { box-sizing: border-box; }
-            .backdrop {
-                width: 100%;
-                min-height: 100vh;
-                min-height: 100dvh;
-                display: grid;
-                place-items: center;
-                padding: 24px;
-                overflow: auto;
-                background: #050505;
-                color: #ededed;
-                font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            }
-            .panel {
-                width: min(100%, 640px);
-                padding: clamp(24px, 5vw, 40px);
-                border: 1px solid #555;
-                border-radius: 10px;
-                background: #0b0b0b;
-                box-shadow: 0 24px 80px rgb(0 0 0 / 55%);
-            }
-            .status {
-                margin: 0 0 12px;
-                color: #ff7777;
-                font-size: 12px;
-                font-weight: 700;
-                letter-spacing: .12em;
-            }
-            h1 {
-                margin: 0 0 18px;
-                color: #fff;
-                font-size: clamp(24px, 5vw, 34px);
-                line-height: 1.15;
-                overflow-wrap: anywhere;
-            }
-            p {
-                margin: 0 0 14px;
-                color: #c8c8c8;
-                font-size: 14px;
-                line-height: 1.7;
-            }
-            .resource {
-                display: block;
-                margin: 18px 0;
-                padding: 12px;
-                overflow-wrap: anywhere;
-                border: 1px solid #333;
-                border-radius: 6px;
-                background: #111;
-                color: #ddd;
-                font-size: 12px;
-            }
-            button {
-                margin-top: 8px;
-                padding: 10px 16px;
-                border: 1px solid #888;
-                border-radius: 5px;
-                background: #eee;
-                color: #090909;
-                font: inherit;
-                font-size: 13px;
-                font-weight: 700;
-                cursor: pointer;
-            }
-            button:hover { background: #fff; }
-            button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-        `;
-
-        const backdrop = document.createElement('div');
-        backdrop.className = 'backdrop';
-
-        const panel = document.createElement('main');
-        panel.className = 'panel';
-        panel.setAttribute('role', 'alert');
-        panel.setAttribute('aria-labelledby', 'xroutrz-integrity-title');
-
-        const status = document.createElement('p');
-        status.className = 'status';
-        status.textContent = 'RESOURCE INTEGRITY FAILURE';
-
-        const heading = document.createElement('h1');
-        heading.id = 'xroutrz-integrity-title';
-        heading.textContent = 'UNTRUSTED RESOURCE';
-
-        const explanation = document.createElement('p');
-        explanation.textContent =
-            'A protected script or stylesheet failed to load or did not match its expected SHA-256 digest.';
-
-
-        const resourceLabel = document.createElement('code');
-        resourceLabel.className = 'resource';
-        let resourceName = resource.getAttribute('src')
-            || resource.getAttribute('href')
-            || 'Unknown protected resource';
-        try {
-            const pathname = new URL(resourceName, document.baseURI).pathname;
-            resourceName = pathname.split('/').filter(Boolean).pop() || pathname || resourceName;
-        } catch {
-            // Keep the original attribute value if it is not a valid URL.
-        }
-        resourceLabel.textContent = resourceName;
-
-        const advice = document.createElement('p');
-        advice.textContent =
-            'Reload the page. If this keeps happening, contact the site administrator.';
-
-        const reload = document.createElement('button');
-        reload.type = 'button';
-        reload.textContent = 'Reload page';
-        reload.addEventListener('click', () => window.location.reload());
-
-        panel.append(status, heading, explanation, resourceLabel, advice, reload);
-        backdrop.append(panel);
-        shadow.append(style, backdrop);
-        document.documentElement.replaceChildren(host);
-        reload.focus();
-    }
-
-    function handleResourceError(event) {
-        if (isProtectedResource(event.target)) {
-            showFailure(event.target);
-        }
-    }
-
-    // Resource load errors do not bubble; capture them at the window.
-    window.addEventListener('error', handleResourceError, true);
-})();
-</script>
-<link rel="stylesheet" href="/style.f8950b37fb9d04d5b2e1e03a2b56adf974574a2a715deb7b434d59674f498e72.css" integrity="sha256-6JULN/udBNWy4eA6K1at+XRXSipxXet7Q01ZZ09JjnI=" crossorigin="anonymous">
+        
         <script>
             (() => {
                 const key = "ssg-internal-navigation";
@@ -361,7 +188,352 @@
             </style>
         </noscript>
     </head>
-    <body data-routing="spa">
+    <body data-routing="spa"><div id="xroutrz-fatal" hidden>
+  <style>
+    #xroutrz-fatal {
+      all: initial;
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      display: block;
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    #xroutrz-fatal[hidden] { display: none; }
+    #xroutrz-fatal *, #xroutrz-fatal *::before, #xroutrz-fatal *::after { box-sizing: border-box; }
+    #xroutrz-fatal .backdrop {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: auto;
+      background: #000;
+      color: #c8c8c8;
+    }
+    #xroutrz-fatal .panel {
+      width: min(100%, 560px);
+      padding: clamp(20px, 4vw, 32px);
+      border: 1px solid #555;
+      border-radius: 10px;
+      background: #0b0b0b;
+    }
+    #xroutrz-fatal h1 {
+      margin: 0 0 16px;
+      color: #fff;
+      font-size: clamp(18px, 3.2vw, 22px);
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    #xroutrz-fatal p {
+      margin: 0 0 14px;
+      color: #c8c8c8;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+    #xroutrz-fatal code {
+      display: block;
+      margin: 0 0 16px;
+      padding: 10px 12px;
+      overflow-wrap: anywhere;
+      border: 1px solid #333;
+      border-radius: 6px;
+      background: #111;
+      color: #bbb;
+      font-size: 12px;
+    }
+    #xroutrz-fatal ul {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      color: #a8a8a8;
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+    #xroutrz-fatal li { margin: 0 0 2px; }
+    #xroutrz-fatal button {
+      padding: 8px 14px;
+      border: 1px solid #888;
+      border-radius: 5px;
+      background: #111;
+      color: #eee;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #xroutrz-fatal button:hover { background: #eee; color: #090909; }
+    #xroutrz-fatal button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  </style>
+  <div class="backdrop">
+    <main class="panel" role="alert" aria-labelledby="xroutrz-fatal-title">
+      <h1 id="xroutrz-fatal-title">Looks like there&#39;s a problem with this site</h1>
+      <p>The page at <span data-xroutrz-fatal-origin>this address</span> did not load one of its files. The reason is one of:</p>
+      <ul data-xroutrz-fatal-causes>
+        <li>the file&#39;s hash did not match what the page expected;</li>
+        <li>the file is missing from the server;</li>
+        <li>the network request failed;</li>
+        <li>the browser blocked it.</li>
+      </ul>
+      <code data-xroutrz-fatal-resource>Unknown protected file</code>
+      <p>None of these can be fixed from the client side. If this keeps happening, contact the site administrator.</p>
+      <button type="button" data-xroutrz-reload>Reload page</button>
+    </main>
+  </div>
+</div><noscript>
+  <style>
+    #xroutrz-nojs {
+      all: initial;
+      position: fixed;
+      inset: 0;
+      z-index: 2147483646;
+      display: block;
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    #xroutrz-nojs *, #xroutrz-nojs *::before, #xroutrz-nojs *::after { box-sizing: border-box; }
+    #xroutrz-nojs .backdrop {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #000;
+      color: #c8c8c8;
+    }
+    #xroutrz-nojs .panel {
+      width: min(100%, 560px);
+      padding: clamp(20px, 4vw, 32px);
+      border: 1px solid #555;
+      border-radius: 10px;
+      background: #0b0b0b;
+    }
+    #xroutrz-nojs h1 {
+      margin: 0 0 16px;
+      color: #fff;
+      font-size: clamp(18px, 3.2vw, 22px);
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    #xroutrz-nojs p {
+      margin: 0 0 14px;
+      color: #c8c8c8;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+    #xroutrz-nojs p:last-child { margin-bottom: 0; }
+  </style>
+  <div id="xroutrz-nojs">
+    <div class="backdrop">
+      <main class="panel" role="alert">
+        <h1>JavaScript is required for this site</h1>
+        <p>This site refuses to run without JavaScript. Its content is loaded and verified by a boot script before it is shown, and that script cannot run with scripting disabled.</p>
+        <p>Enable JavaScript and reload the page. If you cannot, the site cannot serve you.</p>
+      </main>
+    </div>
+  </div>
+</noscript><script data-xroutrz-boot-shell>
+(() => {
+    'use strict';
+    const PINNED = [{"url":"/style.e8950b37fb9d04d5b2e1e03a2b56adf974574a2a715deb7b434d59674f498e72.css","integrity":"sha256-6JULN/udBNWy4eA6K1at+XRXSipxXet7Q01ZZ09JjnI=","kind":"css"},{"url":"/script.7e8c84d989bc4e7afce1cbc8671fac59ebb1d0543058b124d8d5d5c14bb5ab86.js","integrity":"sha256-foyE2Ym8Tnr84cvIZx+sWeux0FQwWLEk2NXVwUu1q4Y=","kind":"script"}];
+    const DEADLINE_MS = 15000;
+
+    function b64(bytes) {
+        let s = '';
+        for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+        return btoa(s);
+    }
+
+    async function verifyOne(entry) {
+        const res = await fetch(entry.url, { cache: 'no-store', credentials: 'same-origin' });
+        if (!res.ok) throw new Error('fetch failed: ' + entry.url);
+        const buf = await res.arrayBuffer();
+        const digest = await crypto.subtle.digest('SHA-256', buf);
+        const got = 'sha256-' + b64(new Uint8Array(digest));
+        if (got !== entry.integrity) throw new Error('integrity mismatch: ' + entry.url);
+        return new Uint8Array(buf);
+    }
+
+    function recreateInlineScripts(root) {
+        root.querySelectorAll('script').forEach((old) => {
+            // Template-embedded <script src> would bypass the boot shell's
+            // pinned-list verification. Skip them (the pinned scripts are
+            // injected separately with integrity+crossorigin).
+            if (old.hasAttribute('src')) {
+                console.warn('[xroutrz] skipping template-embedded script src:', old.getAttribute('src'));
+                old.remove();
+                return;
+            }
+            const s = document.createElement('script');
+            for (const attr of old.attributes) s.setAttribute(attr.name, attr.value);
+            s.text = old.textContent;
+            old.replaceWith(s);
+        });
+    }
+
+    function activate(cssBytes, scriptEntries) {
+        const tpl = document.getElementById('xroutrz-app-template');
+        if (!tpl) throw new Error('missing app template');
+        const frag = tpl.content.cloneNode(true);
+        tpl.remove();
+        recreateInlineScripts(frag);
+        for (const e of scriptEntries) {
+            const s = document.createElement('script');
+            s.src = e.url;
+            s.integrity = e.integrity;
+            s.crossOrigin = 'anonymous';
+            frag.appendChild(s);
+        }
+        for (const bytes of cssBytes) {
+            const st = document.createElement('style');
+            st.setAttribute('data-xroutrz-protected-css', '');
+            st.textContent = new TextDecoder('utf-8').decode(bytes);
+            frag.prepend(st);
+        }
+        const fatal = document.getElementById('xroutrz-fatal');
+        if (fatal) fatal.remove();
+        document.body.replaceChildren(frag);
+    }
+
+    async function run() {
+        const cssEntries = PINNED.filter((e) => e.kind === 'css');
+        const scriptEntries = PINNED.filter((e) => e.kind === 'script');
+        const timeout = new Promise((_, rej) =>
+            setTimeout(() => rej(new Error('timeout')), DEADLINE_MS));
+        const work = (async () => {
+            const cssBytes = await Promise.all(cssEntries.map(verifyOne));
+            await Promise.all(scriptEntries.map(verifyOne));
+            return cssBytes;
+        })();
+        const cssBytes = await Promise.race([work, timeout]);
+        activate(cssBytes, scriptEntries);
+    }
+
+    function showFatal() {
+        const fatal = document.getElementById('xroutrz-fatal');
+        if (!fatal) return;
+        fatal.hidden = false;
+        const origin = fatal.querySelector('[data-xroutrz-fatal-origin]');
+        if (origin) origin.textContent = location.host || location.hostname || 'this address';
+        // Lock scrolling and reset to top so nothing scrolls behind the
+        // fixed-position fatal screen.
+        const de = document.documentElement;
+        de.style.overflow = 'hidden';
+        de.style.overflowY = 'hidden';
+        de.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+        document.body.style.overflowY = 'hidden';
+        window.scrollTo(0, 0);
+        document.body.style.position = 'fixed';
+        document.body.style.inset = '0';
+        document.body.style.width = '100%';
+    }
+
+    function showInsecure() {
+        const fatal = document.getElementById('xroutrz-fatal');
+        if (!fatal) return;
+        fatal.hidden = false;
+        const title = fatal.querySelector('h1');
+        if (title) title.textContent = 'This site requires HTTPS';
+        const paragraphs = fatal.querySelectorAll('p');
+        if (paragraphs.length > 0) {
+            paragraphs[0].textContent = 'This site verifies its files with a cryptographic digest before showing content. That check requires a secure connection (HTTPS).';
+        }
+        if (paragraphs.length > 1) {
+            paragraphs[1].textContent = 'Open this page over https:// to continue. If you cannot, contact the site administrator.';
+        }
+        const causes = fatal.querySelector('[data-xroutrz-fatal-causes]');
+        if (causes) causes.remove();
+        const code = fatal.querySelector('[data-xroutrz-fatal-resource]');
+        if (code) code.remove();
+        const origin = fatal.querySelector('[data-xroutrz-fatal-origin]');
+        if (origin) origin.textContent = location.host || location.hostname || 'this address';
+        const reload = fatal.querySelector('[data-xroutrz-reload]');
+        if (reload) reload.addEventListener('click', () => window.location.reload());
+        const de = document.documentElement;
+        de.style.overflow = 'hidden';
+        de.style.overflowY = 'hidden';
+        document.body.style.overflow = 'hidden';
+        document.body.style.overflowY = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.inset = '0';
+        document.body.style.width = '100%';
+        window.scrollTo(0, 0);
+    }
+
+    if (!window.crypto || !crypto.subtle) { showInsecure(); return; }
+    run().catch((err) => {
+        console.error('[xroutrz] boot verification failed:', err);
+        showFatal();
+    });
+})();
+</script>
+<script data-xroutrz-integrity-fallback>
+(() => {
+    'use strict';
+
+    let displayed = false;
+
+    function isProtectedResource(resource) {
+        if (!(resource instanceof Element) || !resource.hasAttribute('integrity')) return false;
+        if (resource instanceof HTMLScriptElement) return resource.hasAttribute('src');
+        if (!(resource instanceof HTMLLinkElement) || !resource.hasAttribute('href')) return false;
+        const relations = resource.relList;
+        const preloadType = resource.as.toLowerCase();
+        return relations.contains('stylesheet')
+            || relations.contains('modulepreload')
+            || (relations.contains('preload')
+                && (preloadType === 'script' || preloadType === 'style'));
+    }
+
+    function showFailure(resource) {
+        if (displayed) return;
+        displayed = true;
+        const fatal = document.getElementById('xroutrz-fatal');
+        if (!fatal) return;
+        fatal.hidden = false;
+        const origin = fatal.querySelector('[data-xroutrz-fatal-origin]');
+        if (origin) origin.textContent = location.host || location.hostname || 'this address';
+        const code = fatal.querySelector('[data-xroutrz-fatal-resource]');
+        if (code && resource) {
+            let name = resource.getAttribute('src') || resource.getAttribute('href')
+                || 'Unknown protected resource';
+            try {
+                const pathname = new URL(name, document.baseURI).pathname;
+                name = pathname.split('/').filter(Boolean).pop() || pathname || name;
+            } catch (_) {}
+            code.textContent = name;
+        }
+        const reload = fatal.querySelector('[data-xroutrz-reload]');
+        if (reload) reload.addEventListener('click', () => window.location.reload());
+        // Remove everything else in body except the fatal screen.
+        for (const child of Array.from(document.body.children)) {
+            if (child !== fatal) child.remove();
+        }
+        // Lock scrolling and reset to top so nothing scrolls behind the
+        // fixed-position fatal screen.
+        const de = document.documentElement;
+        de.style.overflow = 'hidden';
+        de.style.overflowY = 'hidden';
+        de.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+        document.body.style.overflowY = 'hidden';
+        window.scrollTo(0, 0);
+        document.body.style.position = 'fixed';
+        document.body.style.inset = '0';
+        document.body.style.width = '100%';
+        if (reload && reload.focus) reload.focus();
+    }
+
+    window.addEventListener('error', (event) => {
+        if (isProtectedResource(event.target)) showFailure(event.target);
+    }, true);
+})();
+</script>
+<template id="xroutrz-app-template">
         <input type="checkbox" id="nojs-ok" hidden  aria-label="Proceed without JavaScript">
         <div class="nojs-gate" role="alertdialog" aria-labelledby="nojs-title" hidden>
             <div class="nojs-box"><h2 id="nojs-title">JavaScript is disabled</h2><p>Proceed without it?</p><ul>
@@ -762,6 +934,6 @@
                 <div>Last updated: December 2026</div>
             </footer>
         </div>
-        <script src="/script.7e8c84d989bc4e7afce1cbc8671fac59ebb1d0543058b124d8d5d5c14bb5ab86.js" integrity="sha256-foyE2Ym8Tnr84cvIZx+sWeux0FQwWLEk2NXVwUu1q4Y=" crossorigin="anonymous"></script>
-    </body>
+        
+    </template></body>
 </html>
